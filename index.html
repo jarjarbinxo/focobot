@@ -3,1145 +3,1217 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Focobot — Kuwait's #1 WhatsApp chatbot for businesses. Automate 500+ customer messages daily, respond in 2 seconds, and convert every chat into revenue. Built for Kuwaiti businesses." />
-  <meta property="og:title" content="Focobot | WhatsApp Automation for Kuwait Businesses" />
-  <meta property="og:description" content="Stop losing customers to unanswered WhatsApp messages. Focobot replies in 2 seconds, 24/7, in Arabic and English." />
-  <meta property="og:type" content="website" />
-  <title>Focobot | WhatsApp Automation for Kuwait Businesses</title>
+  <title>Focobot — WhatsApp Automation for Kuwait Businesses</title>
+  <meta name="description" content="Turn every WhatsApp message into revenue. Focobot automates 500+ messages daily with 2-second responses. Built for Kuwaiti businesses." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <style>
-    /* ── Reset & tokens ── */
+    /* ── Reset & tokens ──────────────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg-hero: #071f18;
-      --bg-dark: #0b2a1f;
-      --bg-mid:  #0d3326;
-      --primary: #0a4f3c;
-      --accent:  #25D366;
-      --accent2: #128C7E;
-      --text:    #e8f5f0;
-      --muted:   #7ab39a;
-      --glass-bg: rgba(255,255,255,.04);
-      --glass-border: rgba(37,211,102,.15);
-      --radius: 18px;
+      --bg:        #071f18;
+      --bg2:       #0a2a1f;
+      --primary:   #0a4f3c;
+      --accent:    #25D366;
+      --accent2:   #128C7E;
+      --text:      #e8f5f0;
+      --muted:     #7ab39a;
+      --subtle:    rgba(255,255,255,.06);
+      --border:    rgba(37,211,102,.15);
+      --glass-bg:  rgba(10,79,60,.18);
+      --r-sm:      12px;
+      --r-md:      20px;
+      --r-lg:      28px;
       --transition: .35s cubic-bezier(.4,0,.2,1);
     }
-    html { scroll-behavior: smooth; font-size: 16px; }
+    html { scroll-behavior: smooth; }
     body {
-      background: var(--bg-hero);
+      background: var(--bg);
       color: var(--text);
       font-family: 'DM Sans', sans-serif;
-      line-height: 1.65;
+      font-size: 1rem;
+      line-height: 1.6;
       overflow-x: hidden;
     }
-    h1,h2,h3,h4 { font-family: 'Syne', sans-serif; line-height: 1.15; }
     a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
-    ::selection { background: var(--accent); color: #071f18; }
+    img { max-width: 100%; display: block; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
 
-    /* ── Utility ── */
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-    .accent { color: var(--accent); }
-    .badge {
-      display: inline-block; padding: 6px 16px; border-radius: 999px;
-      border: 1px solid var(--glass-border);
-      background: rgba(37,211,102,.08);
-      font-size: .78rem; font-weight: 600; letter-spacing: .08em;
-      color: var(--accent); text-transform: uppercase;
-      font-family: 'DM Sans', sans-serif;
-    }
+    /* ── Typography ─────────────────────────────────────────────── */
+    .h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.4rem, 5.5vw, 4.2rem); line-height: 1.08; letter-spacing: -.02em; }
+    .h2 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.15; }
+    .h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.25rem; }
+    .label { font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+
+    /* ── Layout ─────────────────────────────────────────────────── */
+    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 96px 0; }
+
+    /* ── Buttons ─────────────────────────────────────────────────── */
     .btn {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 15px 32px; border-radius: 999px;
-      font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 1rem;
-      cursor: pointer; border: none; transition: var(--transition);
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 30px; border-radius: 999px;
+      font-size: .97rem; font-weight: 600; white-space: nowrap;
+      transition: var(--transition);
     }
     .btn-primary {
       background: var(--accent); color: #071f18;
-      box-shadow: 0 0 32px rgba(37,211,102,.4);
+      box-shadow: 0 0 32px rgba(37,211,102,.35);
     }
-    .btn-primary:hover { background: #1fca5a; transform: translateY(-2px); box-shadow: 0 0 48px rgba(37,211,102,.6); }
-    .btn-outline {
-      background: transparent; color: var(--text);
-      border: 1.5px solid rgba(255,255,255,.2);
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 52px rgba(37,211,102,.55); }
+    .btn-ghost {
+      border: 1.5px solid var(--border); color: var(--text);
+      background: var(--subtle);
     }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-    .section-label { text-align: center; margin-bottom: 16px; }
-    .section-title { text-align: center; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 20px; }
-    .section-sub { text-align: center; color: var(--muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto 60px; }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* ── Animations ── */
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-    @keyframes pulse-glow { 0%,100% { box-shadow: 0 0 32px rgba(37,211,102,.3); } 50% { box-shadow: 0 0 64px rgba(37,211,102,.6); } }
-    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    @keyframes typing-dot { 0%,80%,100% { transform: scale(0); opacity: .4; } 40% { transform: scale(1); opacity: 1; } }
-    @keyframes particle-float {
-      0%   { transform: translate(0,0) scale(1); opacity: .6; }
-      33%  { transform: translate(var(--tx1),var(--ty1)) scale(1.2); opacity: .9; }
-      66%  { transform: translate(var(--tx2),var(--ty2)) scale(.8); opacity: .5; }
-      100% { transform: translate(0,0) scale(1); opacity: .6; }
+    /* ── Animations ─────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
-    @keyframes glow-ring { 0%,100% { opacity: .3; transform: scale(1); } 50% { opacity: .7; transform: scale(1.05); } }
-    @keyframes slide-in-left { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
-    @keyframes check-appear { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
-    @keyframes countUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%     { transform: translateY(-12px); }
+    }
+    @keyframes pulse-glow {
+      0%,100% { opacity: .55; }
+      50%     { opacity: 1; }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @keyframes typing-dot {
+      0%,80%,100% { opacity: .3; transform: scale(.85); }
+      40%          { opacity: 1;  transform: scale(1); }
+    }
+    @keyframes particle-rise {
+      0%   { transform: translateY(0) scale(1);   opacity: .7; }
+      100% { transform: translateY(-120px) scale(0); opacity: 0; }
+    }
+    @keyframes blink-caret {
+      from,to { border-color: transparent; }
+      50%     { border-color: var(--accent); }
+    }
+    @keyframes slide-in-msg {
+      from { opacity: 0; transform: translateY(10px) scale(.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
 
-    .reveal { opacity: 0; transform: translateY(32px); transition: opacity .6s ease, transform .6s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: none;
+    }
 
-    /* ── Navbar ── */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(37,211,102,.1);
-      background: rgba(7,31,24,.85);
-      transition: var(--transition);
-    }
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 72px; gap: 40px;
-    }
-    .nav-logo {
-      display: flex; align-items: center; gap: 10px;
-      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.4rem;
-    }
-    .logo-icon {
-      width: 40px; height: 40px; border-radius: 12px;
-      background: var(--accent); display: grid; place-items: center;
-      font-size: 1.1rem; animation: pulse-glow 3s ease-in-out infinite;
-    }
-    .nav-links { display: flex; gap: 36px; list-style: none; }
-    .nav-links a { color: var(--muted); font-size: .92rem; font-weight: 500; transition: color .2s; }
-    .nav-links a:hover { color: var(--text); }
-    .nav-actions { display: flex; gap: 12px; align-items: center; }
-    .nav-cta { padding: 10px 24px; font-size: .9rem; }
-    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
-    .hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: var(--transition); }
-
-    /* ── Hero ── */
-    .hero {
-      position: relative; overflow: hidden; min-height: 100vh;
-      display: flex; align-items: center; padding: 100px 0 80px;
-    }
-    .particles-bg {
-      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+    /* ── Particles ───────────────────────────────────────────────── */
+    #particles {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
     }
     .particle {
       position: absolute; border-radius: 50%;
-      background: radial-gradient(circle, rgba(37,211,102,.8) 0%, transparent 70%);
-      animation: particle-float var(--dur, 8s) ease-in-out infinite var(--delay, 0s);
+      background: var(--accent);
+      animation: particle-rise linear infinite;
     }
-    .hero-grid {
-      position: absolute; inset: 0;
-      background-image: linear-gradient(rgba(37,211,102,.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(37,211,102,.03) 1px, transparent 1px);
-      background-size: 60px 60px;
+
+    /* ── Navbar ──────────────────────────────────────────────────── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      transition: background var(--transition), backdrop-filter var(--transition), box-shadow var(--transition);
     }
-    .hero-glow {
-      position: absolute; border-radius: 50%; pointer-events: none;
-      animation: glow-ring 4s ease-in-out infinite;
+    #navbar.scrolled {
+      background: rgba(7,31,24,.88);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 var(--border);
     }
-    .hero-inner {
-      position: relative; z-index: 2;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 0;
+      gap: 24px;
     }
-    .hero-left { animation: fadeUp .8s ease both; }
-    .hero-eyebrow { margin-bottom: 20px; }
-    .hero-title {
-      font-size: clamp(2.5rem, 5vw, 3.8rem); font-weight: 800;
-      line-height: 1.1; margin-bottom: 24px;
-      animation: fadeUp .8s ease .1s both;
+    .nav-logo {
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.35rem;
+      color: var(--text); letter-spacing: -.02em; display: flex; align-items: center; gap: 8px;
     }
-    .hero-title .line2 { display: block; }
+    .nav-logo .logo-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px;
+      list-style: none;
+    }
+    .nav-links a { font-size: .92rem; font-weight: 500; color: var(--muted); transition: color var(--transition); }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta { display: flex; align-items: center; gap: 12px; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: var(--transition); }
+
+    /* Mobile nav */
+    .mobile-menu {
+      display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 99;
+      background: rgba(7,31,24,.97); backdrop-filter: blur(20px);
+      flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--text); }
+    .mobile-menu a:hover { color: var(--accent); }
+    .mobile-close { position: absolute; top: 24px; right: 24px; font-size: 1.5rem; color: var(--muted); background: none; border: none; cursor: pointer; }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta .btn-ghost { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    /* ── Hero ────────────────────────────────────────────────────── */
+    #hero {
+      position: relative; min-height: 100svh;
+      display: flex; align-items: center;
+      padding-top: 80px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(10,79,60,.5) 0%, transparent 70%),
+                  radial-gradient(ellipse 60% 50% at 80% 80%, rgba(37,211,102,.08) 0%, transparent 60%),
+                  var(--bg);
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center;
+      width: 100%;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(37,211,102,.12); border: 1px solid rgba(37,211,102,.25);
+      border-radius: 999px; padding: 6px 16px 6px 10px;
+      margin-bottom: 24px;
+      animation: fadeIn .6s ease both;
+    }
+    .hero-eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse-glow 1.5s ease-in-out infinite; }
+    .hero-eyebrow span { font-size: .82rem; font-weight: 600; color: var(--accent); }
+    .hero-heading {
+      animation: fadeUp .7s ease .15s both;
+    }
+    .hero-heading em { font-style: normal; color: var(--accent); }
     .hero-sub {
-      font-size: 1.15rem; color: var(--muted); margin-bottom: 36px;
-      max-width: 500px; animation: fadeUp .8s ease .2s both;
+      margin-top: 20px; font-size: 1.1rem; color: var(--muted); max-width: 480px; line-height: 1.65;
+      animation: fadeUp .7s ease .28s both;
     }
     .hero-actions {
-      display: flex; gap: 16px; flex-wrap: wrap;
-      animation: fadeUp .8s ease .3s both;
+      margin-top: 36px; display: flex; align-items: center; flex-wrap: wrap; gap: 14px;
+      animation: fadeUp .7s ease .4s both;
     }
     .hero-trust {
-      margin-top: 40px; display: flex; align-items: center; gap: 16px;
-      animation: fadeUp .8s ease .4s both;
+      margin-top: 28px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      animation: fadeUp .7s ease .52s both;
     }
     .trust-avatars { display: flex; }
-    .trust-avatars span {
-      width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--bg-hero);
-      display: grid; place-items: center; font-size: .75rem; font-weight: 700;
-      margin-left: -10px; background: var(--primary); color: var(--accent);
+    .trust-avatar {
+      width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--bg);
+      background: var(--primary); display: flex; align-items: center; justify-content: center;
+      font-size: .7rem; font-weight: 700; margin-left: -8px;
     }
-    .trust-avatars span:first-child { margin-left: 0; }
-    .trust-text { font-size: .88rem; color: var(--muted); }
+    .trust-avatar:first-child { margin-left: 0; }
+    .trust-text { font-size: .82rem; color: var(--muted); }
     .trust-text strong { color: var(--text); }
+    .stars { color: var(--accent); font-size: .85rem; }
 
-    /* ── Chat mockup ── */
-    .hero-right { animation: fadeUp .8s ease .2s both; }
-    .chat-phone {
-      position: relative; max-width: 320px; margin: 0 auto;
-      animation: float 6s ease-in-out infinite;
+    /* ── WhatsApp Mockup ─────────────────────────────────────────── */
+    .chat-mockup {
+      position: relative; z-index: 1;
+      animation: fadeUp .8s ease .3s both, float 5s ease-in-out 1s infinite;
     }
     .phone-frame {
-      background: #111; border-radius: 36px;
-      border: 2px solid rgba(255,255,255,.1);
-      overflow: hidden;
-      box-shadow: 0 40px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.05), 0 0 60px rgba(37,211,102,.15);
+      background: #1c1c1e; border-radius: 36px;
+      box-shadow: 0 40px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08), inset 0 0 0 1px rgba(255,255,255,.04);
+      overflow: hidden; max-width: 300px; margin: 0 auto;
+      border: 1.5px solid rgba(255,255,255,.1);
     }
-    .phone-status {
-      background: #128C7E; padding: 10px 16px;
+    .phone-statusbar {
+      background: #075E54; padding: 10px 18px 8px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .phone-statusbar .time { font-size: .72rem; font-weight: 600; color: #fff; }
+    .phone-statusbar .icons { font-size: .7rem; color: rgba(255,255,255,.8); display: flex; gap: 4px; }
+    .wa-header {
+      background: #075E54; padding: 8px 14px 12px;
       display: flex; align-items: center; gap: 10px;
     }
-    .phone-back { color: rgba(255,255,255,.7); font-size: .85rem; }
-    .phone-avatar {
+    .wa-avatar {
       width: 36px; height: 36px; border-radius: 50%;
-      background: var(--accent); display: grid; place-items: center;
-      font-size: .9rem; font-weight: 800; color: #071f18; flex-shrink: 0;
+      background: var(--accent); display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
     }
-    .phone-contact { flex: 1; }
-    .phone-contact-name { font-weight: 600; font-size: .88rem; }
-    .phone-contact-status { font-size: .72rem; color: rgba(255,255,255,.7); }
-    .phone-icons { display: flex; gap: 16px; color: rgba(255,255,255,.8); font-size: .9rem; }
+    .wa-info .wa-name { font-size: .85rem; font-weight: 600; color: #fff; }
+    .wa-info .wa-status { font-size: .72rem; color: rgba(255,255,255,.75); }
     .chat-body {
-      background: #0d1f1a url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2325d366' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-      padding: 16px; min-height: 360px; display: flex; flex-direction: column; gap: 8px;
-      overflow: hidden;
-    }
-    .chat-date {
-      text-align: center; font-size: .7rem; color: rgba(255,255,255,.4);
-      background: rgba(0,0,0,.2); padding: 4px 10px; border-radius: 999px;
-      align-self: center; margin: 4px 0;
+      background: #0d1117; padding: 12px 10px; min-height: 320px;
+      display: flex; flex-direction: column; gap: 8px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect fill='none' stroke='rgba(255,255,255,.025)' stroke-width='1' width='40' height='40'/%3E%3C/svg%3E");
     }
     .msg {
-      max-width: 85%; padding: 8px 12px; border-radius: 12px;
-      font-size: .82rem; line-height: 1.5; position: relative;
+      max-width: 85%; padding: 8px 10px; border-radius: 10px;
+      font-size: .78rem; line-height: 1.45; position: relative;
+      animation: slide-in-msg .4s ease both;
     }
     .msg-in {
-      background: rgba(255,255,255,.08); color: rgba(255,255,255,.9);
-      border-radius: 12px 12px 12px 2px; align-self: flex-start;
-      animation: slide-in-left .4s ease both;
+      background: #2a2a2e; color: #e8e8e8; align-self: flex-start;
+      border-bottom-left-radius: 3px;
     }
     .msg-out {
-      background: #005c4b; color: rgba(255,255,255,.95);
-      border-radius: 12px 12px 2px 12px; align-self: flex-end;
-      animation: slide-in-left .4s ease both;
+      background: #005c4b; color: #e8f5f0; align-self: flex-end;
+      border-bottom-right-radius: 3px;
     }
-    .msg-meta {
-      display: flex; align-items: center; justify-content: flex-end;
-      gap: 4px; margin-top: 2px;
-      font-size: .65rem; color: rgba(255,255,255,.5);
+    .msg-time {
+      display: flex; align-items: center; justify-content: flex-end; gap: 3px;
+      font-size: .62rem; color: rgba(255,255,255,.5); margin-top: 3px;
     }
-    .checks { color: #53bdeb; font-size: .75rem; animation: check-appear .3s ease both; }
-    .msg-arabic { font-size: .88rem; direction: rtl; text-align: right; }
+    .ticks { color: var(--accent); font-size: .72rem; }
+    .msg-ar { font-size: .82rem; direction: rtl; text-align: right; }
     .typing-indicator {
-      display: flex; align-items: center; gap: 4px;
-      background: rgba(255,255,255,.08); padding: 10px 14px; border-radius: 12px 12px 12px 2px;
-      align-self: flex-start; width: fit-content;
+      display: flex; align-items: center; gap: 5px;
+      background: #2a2a2e; align-self: flex-start;
+      padding: 10px 14px; border-radius: 10px; border-bottom-left-radius: 3px;
     }
-    .dot {
+    .typing-dot {
       width: 7px; height: 7px; border-radius: 50%; background: var(--muted);
       animation: typing-dot 1.4s ease-in-out infinite;
     }
-    .dot:nth-child(2) { animation-delay: .2s; }
-    .dot:nth-child(3) { animation-delay: .4s; }
-    .phone-input {
-      background: #1a2e28; padding: 10px 14px;
-      display: flex; align-items: center; gap: 10px;
-    }
-    .input-field {
-      flex: 1; background: rgba(255,255,255,.07); border: none; border-radius: 999px;
-      padding: 8px 14px; font-size: .78rem; color: var(--text);
-      font-family: 'DM Sans', sans-serif; outline: none;
-    }
-    .send-btn {
-      width: 36px; height: 36px; border-radius: 50%;
-      background: var(--accent); border: none; cursor: pointer;
-      display: grid; place-items: center; color: #071f18; font-size: .9rem;
-    }
-    .chat-badge {
-      position: absolute; top: -12px; right: -12px;
-      background: var(--accent); color: #071f18;
-      font-size: .7rem; font-weight: 700; padding: 6px 12px; border-radius: 999px;
-      white-space: nowrap; box-shadow: 0 4px 16px rgba(37,211,102,.4);
-      animation: pulse-glow 2s ease-in-out infinite;
-    }
-    .response-time {
-      position: absolute; bottom: -16px; left: -16px;
-      background: var(--bg-dark); border: 1px solid var(--glass-border);
-      border-radius: 12px; padding: 10px 16px;
-      font-size: .78rem; display: flex; align-items: center; gap: 8px;
-      box-shadow: 0 8px 24px rgba(0,0,0,.3);
-    }
-    .rt-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse-glow 2s ease-in-out infinite; }
+    .typing-dot:nth-child(2) { animation-delay: .2s; }
+    .typing-dot:nth-child(3) { animation-delay: .4s; }
 
-    /* ── Marquee ── */
-    .marquee-section { padding: 40px 0; border-top: 1px solid rgba(37,211,102,.08); border-bottom: 1px solid rgba(37,211,102,.08); overflow: hidden; }
-    .marquee-label { text-align: center; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
-    .marquee-track { display: flex; gap: 0; }
-    .marquee-inner {
-      display: flex; gap: 0;
+    @media (max-width: 900px) {
+      .hero-content { grid-template-columns: 1fr; gap: 48px; }
+      .chat-mockup { order: -1; }
+    }
+
+    /* ── Marquee ─────────────────────────────────────────────────── */
+    #marquee {
+      padding: 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg2);
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex; align-items: center;
       animation: marquee 24s linear infinite;
-      white-space: nowrap; flex-shrink: 0;
+      width: max-content;
     }
+    .marquee-track:hover { animation-play-state: paused; }
     .marquee-item {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 10px 36px; font-size: 1rem; font-weight: 500; color: var(--muted);
-      border-right: 1px solid rgba(255,255,255,.08); flex-shrink: 0;
+      display: flex; align-items: center; gap: 10px;
+      padding: 18px 36px; white-space: nowrap;
+      font-size: .88rem; font-weight: 500; color: var(--muted);
     }
-    .marquee-item span.emoji { font-size: 1.3rem; }
-    .marquee-track:hover .marquee-inner { animation-play-state: paused; }
+    .marquee-item .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
 
-    /* ── Stats ── */
-    .stats-section { padding: 80px 0; }
-    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; border: 1px solid rgba(37,211,102,.12); border-radius: 20px; overflow: hidden; }
-    .stat-card {
-      padding: 40px 32px; background: var(--glass-bg);
-      border-right: 1px solid rgba(37,211,102,.08);
-      text-align: center; position: relative; overflow: hidden;
+    /* ── Stats bar ───────────────────────────────────────────────── */
+    #stats { padding: 72px 0; }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: var(--r-md);
+      overflow: hidden;
     }
-    .stat-card::before {
-      content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-      width: 60%; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    .stat-cell {
+      background: var(--bg2); padding: 36px 32px;
+      text-align: center;
     }
-    .stat-card:last-child { border-right: none; }
-    .stat-number {
-      font-family: 'Syne', sans-serif; font-size: clamp(2.2rem, 4vw, 3.2rem);
-      font-weight: 800; color: var(--accent); display: block; line-height: 1;
-      margin-bottom: 8px;
+    .stat-num {
+      font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; color: var(--accent); line-height: 1; display: block;
     }
-    .stat-label { font-size: .9rem; color: var(--muted); }
+    .stat-label { font-size: .88rem; color: var(--muted); margin-top: 6px; }
+    @media (max-width: 700px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+    }
 
-    /* ── Features ── */
-    .features-section { padding: 100px 0; background: linear-gradient(to bottom, var(--bg-hero), var(--bg-dark)); }
-    .features-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    /* ── Features ────────────────────────────────────────────────── */
+    #features .section-header { text-align: center; margin-bottom: 56px; }
+    #features .section-header p { color: var(--muted); font-size: 1.05rem; max-width: 520px; margin: 12px auto 0; }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
     .feature-card {
-      padding: 36px 32px; border-radius: var(--radius);
-      background: var(--glass-bg); border: 1px solid var(--glass-border);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      transition: var(--transition); position: relative; overflow: hidden;
+      background: var(--glass-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 32px 28px;
+      backdrop-filter: blur(12px);
+      transition: var(--transition);
+      position: relative; overflow: hidden;
     }
     .feature-card::before {
       content: ''; position: absolute; inset: 0;
-      background: radial-gradient(circle at 20% 20%, rgba(37,211,102,.06), transparent 60%);
-      transition: var(--transition);
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(37,211,102,.08) 0%, transparent 60%);
+      opacity: 0; transition: opacity .4s ease;
     }
-    .feature-card:hover { transform: translateY(-6px); border-color: rgba(37,211,102,.4); box-shadow: 0 20px 60px rgba(0,0,0,.3), 0 0 30px rgba(37,211,102,.08); }
-    .feature-card:hover::before { background: radial-gradient(circle at 20% 20%, rgba(37,211,102,.12), transparent 60%); }
+    .feature-card:hover { border-color: rgba(37,211,102,.4); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,.3); }
+    .feature-card:hover::before { opacity: 1; }
     .feature-icon {
-      width: 56px; height: 56px; border-radius: 16px;
+      width: 48px; height: 48px; border-radius: 14px;
       background: rgba(37,211,102,.12); border: 1px solid rgba(37,211,102,.2);
-      display: grid; place-items: center; font-size: 1.5rem; margin-bottom: 24px;
-      transition: var(--transition);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 20px;
     }
-    .feature-card:hover .feature-icon { background: rgba(37,211,102,.2); transform: scale(1.1); }
-    .feature-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
-    .feature-desc { font-size: .92rem; color: var(--muted); line-height: 1.65; }
-    .feature-outcome {
-      margin-top: 20px; padding: 12px 16px; border-radius: 10px;
-      background: rgba(37,211,102,.06); border: 1px solid rgba(37,211,102,.12);
-      font-size: .82rem; color: var(--accent); font-weight: 500;
+    .feature-card .h3 { margin-bottom: 10px; }
+    .feature-card p { font-size: .92rem; color: var(--muted); line-height: 1.6; }
+    .feature-tag {
+      display: inline-block; margin-top: 16px;
+      padding: 3px 10px; border-radius: 999px;
+      font-size: .72rem; font-weight: 600;
+      background: rgba(37,211,102,.12); color: var(--accent); border: 1px solid rgba(37,211,102,.2);
     }
+    @media (max-width: 900px) { .features-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .features-grid { grid-template-columns: 1fr; } }
 
-    /* ── How it works ── */
-    .hiw-section { padding: 100px 0; }
-    .hiw-steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 48px; position: relative; }
-    .hiw-steps::before {
-      content: ''; position: absolute; top: 44px; left: 15%; right: 15%; height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent));
-      opacity: .3;
+    /* ── How it works ───────────────────────────────────────────── */
+    #how { background: var(--bg2); }
+    #how .section-header { text-align: center; margin-bottom: 64px; }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 48px; position: relative;
     }
-    .hiw-step { text-align: center; position: relative; }
+    .steps-grid::before {
+      content: ''; position: absolute; top: 28px; left: 16%; right: 16%;
+      height: 1px; background: linear-gradient(90deg, transparent, var(--border) 20%, var(--border) 80%, transparent);
+    }
+    .step { text-align: center; }
     .step-num {
-      width: 88px; height: 88px; border-radius: 50%;
-      background: var(--glass-bg); border: 2px solid var(--glass-border);
-      display: grid; place-items: center; margin: 0 auto 28px;
-      font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--accent);
-      position: relative; z-index: 1; backdrop-filter: blur(8px);
-      box-shadow: 0 0 32px rgba(37,211,102,.2);
-      transition: var(--transition);
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--primary); border: 1.5px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--accent);
+      margin: 0 auto 24px;
+      box-shadow: 0 0 24px rgba(37,211,102,.25);
     }
-    .hiw-step:hover .step-num { box-shadow: 0 0 48px rgba(37,211,102,.5); border-color: var(--accent); }
-    .step-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
-    .step-desc { font-size: .9rem; color: var(--muted); }
-    .step-time {
-      display: inline-block; margin-top: 14px; padding: 5px 14px; border-radius: 999px;
-      background: rgba(37,211,102,.08); color: var(--accent); font-size: .78rem; font-weight: 600;
+    .step .h3 { margin-bottom: 10px; }
+    .step p { font-size: .92rem; color: var(--muted); line-height: 1.6; }
+    @media (max-width: 700px) {
+      .steps-grid { grid-template-columns: 1fr; gap: 32px; }
+      .steps-grid::before { display: none; }
     }
 
-    /* ── Pricing ── */
-    .pricing-section { padding: 100px 0; background: linear-gradient(to bottom, var(--bg-dark), var(--bg-hero)); }
-    .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; align-items: start; }
+    /* ── Pricing ─────────────────────────────────────────────────── */
+    #pricing .section-header { text-align: center; margin-bottom: 56px; }
+    #pricing .section-header p { color: var(--muted); font-size: 1.05rem; max-width: 480px; margin: 12px auto 0; }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 20px; align-items: start;
+    }
     .pricing-card {
-      border-radius: 24px; padding: 44px 36px;
-      background: var(--glass-bg); border: 1px solid rgba(255,255,255,.08);
-      position: relative; transition: var(--transition);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg); padding: 36px 28px;
+      background: var(--glass-bg); backdrop-filter: blur(12px);
+      position: relative;
     }
-    .pricing-card:hover { transform: translateY(-4px); }
     .pricing-card.featured {
-      background: linear-gradient(145deg, rgba(37,211,102,.12), rgba(10,79,60,.4));
-      border-color: var(--accent); box-shadow: 0 0 60px rgba(37,211,102,.2);
-      transform: translateY(-8px);
+      border-color: var(--accent);
+      background: rgba(10,79,60,.35);
+      box-shadow: 0 0 60px rgba(37,211,102,.12), inset 0 0 0 1px rgba(37,211,102,.15);
+      transform: scale(1.03);
     }
-    .pricing-card.featured:hover { transform: translateY(-14px); }
-    .popular-badge {
-      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
-      background: var(--accent); color: #071f18; font-size: .75rem; font-weight: 700;
-      padding: 6px 20px; border-radius: 999px; white-space: nowrap;
-      box-shadow: 0 4px 16px rgba(37,211,102,.4);
+    .plan-badge {
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: #071f18;
+      font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      padding: 4px 14px; border-radius: 999px; white-space: nowrap;
     }
-    .pricing-plan { font-size: .85rem; font-weight: 600; color: var(--muted); margin-bottom: 8px; letter-spacing: .08em; text-transform: uppercase; }
-    .pricing-price { font-family: 'Syne', sans-serif; font-size: 3.2rem; font-weight: 800; line-height: 1; }
-    .pricing-price sup { font-size: 1.2rem; vertical-align: top; margin-top: .6rem; display: inline-block; }
-    .pricing-price .period { font-size: .95rem; color: var(--muted); font-weight: 400; font-family: 'DM Sans', sans-serif; }
-    .pricing-desc { font-size: .88rem; color: var(--muted); margin-top: 10px; margin-bottom: 28px; }
-    .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
-    .pricing-features li { display: flex; align-items: flex-start; gap: 10px; font-size: .9rem; }
-    .pricing-features li .check { color: var(--accent); font-weight: 700; flex-shrink: 0; margin-top: 2px; }
-    .pricing-features li .dash { color: var(--muted); flex-shrink: 0; margin-top: 2px; }
-    .pricing-features li.disabled { color: var(--muted); }
-    .pricing-btn { width: 100%; text-align: center; justify-content: center; }
-    .pricing-note { margin-top: 14px; text-align: center; font-size: .78rem; color: var(--muted); }
-
-    /* ── Testimonials ── */
-    .testimonials-section { padding: 100px 0; }
-    .testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
-    .testimonial-card {
-      padding: 32px; border-radius: 20px;
-      background: var(--glass-bg); border: 1px solid var(--glass-border);
-      transition: var(--transition);
+    .plan-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; }
+    .plan-price {
+      display: flex; align-items: baseline; gap: 4px; margin: 16px 0;
     }
-    .testimonial-card:hover { transform: translateY(-4px); border-color: rgba(37,211,102,.3); }
-    .stars { color: #fbbf24; font-size: 1rem; margin-bottom: 16px; letter-spacing: 2px; }
-    .testimonial-text { font-size: .95rem; color: rgba(255,255,255,.85); line-height: 1.7; margin-bottom: 24px; font-style: italic; }
-    .testimonial-author { display: flex; align-items: center; gap: 12px; }
-    .author-avatar {
-      width: 44px; height: 44px; border-radius: 50%;
-      display: grid; place-items: center; font-size: .9rem; font-weight: 700;
-      flex-shrink: 0; color: #071f18;
+    .plan-price .amount {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(2rem, 4vw, 2.8rem); color: var(--text);
     }
-    .author-name { font-weight: 600; font-size: .9rem; }
-    .author-biz { font-size: .78rem; color: var(--muted); }
-
-    /* ── FAQ ── */
-    .faq-section { padding: 100px 0; background: var(--bg-dark); }
-    .faq-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 2px; }
-    .faq-item { border-radius: 14px; overflow: hidden; }
-    .faq-q {
-      padding: 22px 28px; display: flex; justify-content: space-between; align-items: center;
-      cursor: pointer; background: var(--glass-bg); border: 1px solid var(--glass-border);
-      border-radius: 14px; gap: 16px; transition: var(--transition);
-      font-weight: 600; font-size: .95rem;
-    }
-    .faq-q:hover { background: rgba(37,211,102,.06); border-color: rgba(37,211,102,.3); }
-    .faq-q.open { border-radius: 14px 14px 0 0; border-color: rgba(37,211,102,.4); background: rgba(37,211,102,.08); }
-    .faq-icon { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; background: rgba(37,211,102,.12); display: grid; place-items: center; font-size: .75rem; transition: transform .3s ease; color: var(--accent); }
-    .faq-q.open .faq-icon { transform: rotate(45deg); background: var(--accent); color: #071f18; }
-    .faq-a {
-      max-height: 0; overflow: hidden; transition: max-height .4s ease;
-      background: rgba(10,79,60,.12); border: 1px solid rgba(37,211,102,.12);
-      border-top: none; border-radius: 0 0 14px 14px;
-    }
-    .faq-a.open { max-height: 300px; }
-    .faq-a-inner { padding: 20px 28px; color: var(--muted); font-size: .92rem; line-height: 1.7; }
-
-    /* ── CTA Banner ── */
-    .cta-section {
-      padding: 100px 0; position: relative; overflow: hidden;
-      background: linear-gradient(135deg, var(--primary), #072e21);
-    }
-    .cta-section::before {
-      content: ''; position: absolute; inset: 0;
-      background: radial-gradient(ellipse at center, rgba(37,211,102,.15), transparent 70%);
-    }
-    .cta-inner { position: relative; z-index: 1; text-align: center; }
-    .cta-title { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; margin-bottom: 20px; }
-    .cta-sub { font-size: 1.1rem; color: rgba(255,255,255,.7); max-width: 540px; margin: 0 auto 36px; }
-    .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-    .urgency {
-      margin-top: 24px; display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(255,255,255,.08); padding: 10px 20px; border-radius: 999px;
-      font-size: .85rem; color: rgba(255,255,255,.8);
-    }
-    .urgency-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; animation: pulse-glow 1.5s ease-in-out infinite; }
-
-    /* ── Footer ── */
-    footer {
-      background: #030f0b; padding: 60px 0 32px;
-      border-top: 1px solid rgba(37,211,102,.08);
-    }
-    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 48px; }
-    .footer-brand .nav-logo { margin-bottom: 16px; }
-    .footer-brand p { font-size: .88rem; color: var(--muted); max-width: 280px; line-height: 1.65; }
-    .footer-social { display: flex; gap: 12px; margin-top: 20px; }
-    .social-btn {
-      width: 40px; height: 40px; border-radius: 10px;
-      background: var(--glass-bg); border: 1px solid var(--glass-border);
-      display: grid; place-items: center; font-size: 1rem; transition: var(--transition);
-    }
-    .social-btn:hover { background: rgba(37,211,102,.12); border-color: var(--accent); }
-    .footer-col h4 { font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text); margin-bottom: 20px; }
-    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .footer-col ul li a { font-size: .88rem; color: var(--muted); transition: color .2s; }
-    .footer-col ul li a:hover { color: var(--accent); }
-    .footer-bottom { border-top: 1px solid rgba(255,255,255,.06); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; }
-    .footer-bottom p { font-size: .82rem; color: var(--muted); }
-    .footer-lang { display: flex; gap: 8px; }
-    .lang-btn {
-      padding: 5px 12px; border-radius: 6px; font-size: .78rem; font-weight: 600;
-      cursor: pointer; border: 1px solid var(--glass-border); background: var(--glass-bg);
-      color: var(--muted); transition: var(--transition);
-    }
-    .lang-btn.active, .lang-btn:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* ── Mobile ── */
-    @media (max-width: 1024px) {
-      .features-grid { grid-template-columns: repeat(2,1fr); }
-      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
-    }
-    @media (max-width: 768px) {
-      .nav-links, .nav-actions .btn-outline { display: none; }
-      .hamburger { display: flex; }
-      .hero-inner { grid-template-columns: 1fr; gap: 48px; }
-      .hero-right { order: -1; }
-      .chat-phone { max-width: 280px; }
-      .stats-grid { grid-template-columns: repeat(2,1fr); }
-      .features-grid { grid-template-columns: 1fr; }
-      .hiw-steps { grid-template-columns: 1fr; gap: 32px; }
-      .hiw-steps::before { display: none; }
-      .pricing-grid { grid-template-columns: 1fr; }
+    .plan-price .currency { font-size: .95rem; color: var(--muted); align-self: flex-start; padding-top: 6px; }
+    .plan-price .period { font-size: .88rem; color: var(--muted); }
+    .plan-desc { font-size: .88rem; color: var(--muted); margin-bottom: 24px; line-height: 1.5; }
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+    .plan-features li { display: flex; align-items: flex-start; gap: 10px; font-size: .9rem; }
+    .plan-features li .check { color: var(--accent); flex-shrink: 0; font-size: 1rem; margin-top: 1px; }
+    .plan-features li .cross { color: var(--muted); flex-shrink: 0; font-size: 1rem; opacity: .5; margin-top: 1px; }
+    @media (max-width: 900px) {
+      .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
       .pricing-card.featured { transform: none; }
-      .testimonials-grid { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-      .hero-actions { flex-direction: column; }
-      .hero-actions .btn { width: 100%; justify-content: center; }
     }
-    @media (max-width: 480px) {
-      .stats-grid { grid-template-columns: 1fr 1fr; }
-      .footer-grid { grid-template-columns: 1fr; }
-      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+
+    /* ── Testimonials ────────────────────────────────────────────── */
+    #testimonials { background: var(--bg2); }
+    #testimonials .section-header { text-align: center; margin-bottom: 56px; }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
     }
+    .testi-card {
+      background: var(--glass-bg); border: 1px solid var(--border);
+      border-radius: var(--r-lg); padding: 28px;
+      backdrop-filter: blur(10px);
+    }
+    .testi-stars { color: var(--accent); font-size: .9rem; margin-bottom: 14px; }
+    .testi-quote { font-size: .95rem; color: var(--text); line-height: 1.65; margin-bottom: 20px; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--primary); border: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem; font-weight: 700; flex-shrink: 0;
+    }
+    .testi-name { font-weight: 600; font-size: .9rem; }
+    .testi-role { font-size: .8rem; color: var(--muted); }
+    @media (max-width: 900px) { .testi-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .testi-grid { grid-template-columns: 1fr; } }
+
+    /* ── FAQ ─────────────────────────────────────────────────────── */
+    #faq .section-header { text-align: center; margin-bottom: 56px; }
+    .faq-list { max-width: 740px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      border: 1px solid var(--border); border-radius: var(--r-md);
+      background: var(--glass-bg); backdrop-filter: blur(10px); overflow: hidden;
+    }
+    .faq-q {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 24px; cursor: pointer; gap: 16px;
+      font-weight: 600; font-size: .97rem; transition: color var(--transition);
+    }
+    .faq-q:hover { color: var(--accent); }
+    .faq-icon {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: rgba(37,211,102,.12); border: 1px solid rgba(37,211,102,.2);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: var(--transition); font-size: .85rem;
+    }
+    .faq-item.open .faq-icon { background: var(--accent); color: #071f18; transform: rotate(45deg); }
+    .faq-a {
+      display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease;
+    }
+    .faq-item.open .faq-a { grid-template-rows: 1fr; }
+    .faq-a-inner { overflow: hidden; }
+    .faq-a-inner p { padding: 0 24px 20px; font-size: .92rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── CTA Banner ──────────────────────────────────────────────── */
+    #cta {
+      background: radial-gradient(ellipse 100% 100% at 50% 100%, rgba(10,79,60,.7) 0%, transparent 70%),
+                  var(--bg);
+      text-align: center; padding: 112px 0;
+      border-top: 1px solid var(--border);
+    }
+    .cta-label { margin-bottom: 16px; }
+    .cta-heading { margin-bottom: 20px; }
+    .cta-sub { font-size: 1.08rem; color: var(--muted); max-width: 500px; margin: 0 auto 36px; }
+    .cta-actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .cta-note { margin-top: 16px; font-size: .82rem; color: var(--muted); }
+
+    /* ── Footer ─────────────────────────────────────────────────── */
+    footer {
+      background: var(--bg2); border-top: 1px solid var(--border);
+      padding: 56px 0 32px;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand .nav-logo { margin-bottom: 14px; }
+    .footer-brand p { font-size: .88rem; color: var(--muted); line-height: 1.65; max-width: 280px; }
+    .footer-col h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: .9rem; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a { font-size: .88rem; color: var(--muted); transition: color var(--transition); }
+    .footer-col ul a:hover { color: var(--accent); }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 32px; border-top: 1px solid var(--border);
+      flex-wrap: wrap; gap: 12px;
+      font-size: .82rem; color: var(--muted);
+    }
+    .footer-wa-badge {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(37,211,102,.1); border: 1px solid rgba(37,211,102,.2);
+      border-radius: 999px; padding: 6px 16px;
+      font-size: .82rem; color: var(--accent);
+    }
+    @media (max-width: 900px) {
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 500px) {
+      .footer-top { grid-template-columns: 1fr; }
+    }
+
+    /* ── Urgency banner ──────────────────────────────────────────── */
+    #urgency-bar {
+      background: linear-gradient(90deg, var(--primary), #0d6b50, var(--primary));
+      background-size: 200%;
+      animation: marquee 6s linear infinite;
+      padding: 10px 0; text-align: center;
+      font-size: .84rem; font-weight: 600; color: var(--accent);
+      position: relative; z-index: 101;
+    }
+
+    /* ── Section dividers ───────────────────────────────────────── */
+    .section-header .label { margin-bottom: 10px; display: block; }
   </style>
 </head>
 <body>
 
-  <!-- ══════════ NAVBAR ══════════ -->
-  <nav>
-    <div class="container">
-      <div class="nav-inner">
-        <a href="#" class="nav-logo">
-          <div class="logo-icon">💬</div>
-          Focobot
-        </a>
-        <ul class="nav-links">
+<!-- Urgency bar -->
+<div id="urgency-bar">
+  🇰🇼 &nbsp; Kuwait Early Access — Only 12 spots remaining this month. Lock in launch pricing before December 15. &nbsp; 🇰🇼
+</div>
+
+<!-- Mobile nav overlay -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()" aria-label="Close menu">✕</button>
+  <a href="#features" onclick="toggleMenu()">Features</a>
+  <a href="#how" onclick="toggleMenu()">How it works</a>
+  <a href="#pricing" onclick="toggleMenu()">Pricing</a>
+  <a href="#faq" onclick="toggleMenu()">FAQ</a>
+  <a href="#cta" class="btn btn-primary" onclick="toggleMenu()">Start free trial →</a>
+</div>
+
+<!-- Navbar -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo"><span class="logo-dot"></span> Focobot</a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#pricing" class="btn btn-ghost">See pricing</a>
+        <a href="#cta" class="btn btn-primary">Start free trial →</a>
+        <button class="hamburger" onclick="toggleMenu()" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div id="particles"></div>
+  <div class="container">
+    <div class="hero-content">
+
+      <!-- Left: copy -->
+      <div>
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          <span>Now live in Kuwait — limited spots</span>
+        </div>
+        <h1 class="h1 hero-heading">
+          Every unanswered<br>
+          WhatsApp is<br>
+          <em>lost revenue.</em>
+        </h1>
+        <p class="hero-sub">
+          Focobot replies to every customer in <strong>under 2 seconds</strong>, 24/7 — in Arabic and English. Stop losing sales to the competition while you sleep.
+        </p>
+        <div class="hero-actions">
+          <a href="#cta" class="btn btn-primary" style="font-size:1.02rem;padding:16px 34px;">
+            Automate my WhatsApp →
+          </a>
+          <a href="#how" class="btn btn-ghost">See how it works</a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-avatars">
+            <div class="trust-avatar">ع</div>
+            <div class="trust-avatar">م</div>
+            <div class="trust-avatar">س</div>
+            <div class="trust-avatar">ف</div>
+            <div class="trust-avatar">ن</div>
+          </div>
+          <div class="trust-text">
+            <div class="stars">★★★★★</div>
+            Trusted by <strong>200+ Kuwait businesses</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: chat mockup -->
+      <div class="chat-mockup">
+        <div class="phone-frame">
+          <div class="phone-statusbar">
+            <span class="time">9:41</span>
+            <span class="icons">▲▲ 5G ▮▮▮</span>
+          </div>
+          <div class="wa-header">
+            <div class="wa-avatar">🤖</div>
+            <div class="wa-info">
+              <div class="wa-name">Focobot — مطعمك</div>
+              <div class="wa-status">● online</div>
+            </div>
+          </div>
+          <div class="chat-body" id="chatBody">
+            <!-- Messages injected by JS -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div id="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- Stats -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-cell reveal">
+        <span class="stat-num" data-count="500">0</span>+
+        <div class="stat-label">Messages automated daily per business</div>
+      </div>
+      <div class="stat-cell reveal">
+        <span class="stat-num" data-count="2" data-suffix="s">0</span>
+        <div class="stat-label">Average response time</div>
+      </div>
+      <div class="stat-cell reveal">
+        <span class="stat-num" data-count="98" data-suffix="%">0</span>
+        <div class="stat-label">Customer satisfaction rate</div>
+      </div>
+      <div class="stat-cell reveal">
+        <span class="stat-num" data-count="200">0</span>+
+        <div class="stat-label">Kuwait businesses trusting Focobot</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section id="features">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Features</span>
+      <h2 class="h2">Stop losing customers.<br>Start closing deals — automatically.</h2>
+      <p>Everything your business needs to turn WhatsApp from a time-sink into your best-performing sales channel.</p>
+    </div>
+    <div class="features-grid">
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">⚡</div>
+        <h3 class="h3">Instant replies, 24/7</h3>
+        <p>Your Focobot answers the moment a customer messages — midnight, Friday prayer time, public holidays. No missed opportunity, ever.</p>
+        <span class="feature-tag">2-second response</span>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">🌐</div>
+        <h3 class="h3">Arabic + English, flawlessly</h3>
+        <p>Focobot detects the customer's language automatically and responds naturally — proper Gulf Arabic or professional English, your choice.</p>
+        <span class="feature-tag">Bilingual AI</span>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">🛒</div>
+        <h3 class="h3">Orders taken, confirmed, tracked</h3>
+        <p>From "كم سعر الطلب?" to payment confirmation — Focobot handles the full order flow so your team focuses on delivery, not DMs.</p>
+        <span class="feature-tag">Order automation</span>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">📋</div>
+        <h3 class="h3">Smart appointment booking</h3>
+        <p>Let customers book, reschedule, or cancel appointments directly in WhatsApp. Syncs with your calendar. Sends automatic reminders.</p>
+        <span class="feature-tag">Zero no-shows</span>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">📢</div>
+        <h3 class="h3">Broadcast campaigns that convert</h3>
+        <p>Send promotions, updates, and re-engagement messages to your entire customer list. WhatsApp open rates hit 98% — email can't compete.</p>
+        <span class="feature-tag">98% open rate</span>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">📊</div>
+        <h3 class="h3">Real-time analytics dashboard</h3>
+        <p>See every conversation, conversion, and drop-off point. Know exactly which messages close sales and which need tweaking.</p>
+        <span class="feature-tag">Revenue insights</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section id="how">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">How it works</span>
+      <h2 class="h2">Live in 24 hours.<br>Generating revenue on day one.</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h3 class="h3">Connect your WhatsApp</h3>
+        <p>Link your existing business WhatsApp number in under 5 minutes. No app to install, no hardware to configure. We handle the rest.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <h3 class="h3">Train on your business</h3>
+        <p>Share your menu, services, prices, and FAQs. Focobot learns your business voice and answers questions just like your best team member would.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <h3 class="h3">Watch the sales come in</h3>
+        <p>Go live and start converting. Every message gets answered, every lead gets followed up, every order gets confirmed — automatically.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Pricing</span>
+      <h2 class="h2">One missed order pays for<br>six months of Focobot.</h2>
+      <p>Simple monthly pricing. No contracts. Cancel anytime. All plans include free onboarding and Arabic setup.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <!-- Starter -->
+      <div class="pricing-card reveal">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">
+          <span class="currency">KWD</span>
+          <span class="amount">29</span>
+          <span class="period">/mo</span>
+        </div>
+        <p class="plan-desc">For small businesses that want to stop missing messages and start closing more sales.</p>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> Up to 1,000 conversations/mo</li>
+          <li><span class="check">✓</span> Arabic + English</li>
+          <li><span class="check">✓</span> FAQ automation</li>
+          <li><span class="check">✓</span> Basic order taking</li>
+          <li><span class="check">✓</span> Email support</li>
+          <li><span class="cross">–</span> Broadcast campaigns</li>
+          <li><span class="cross">–</span> Analytics dashboard</li>
+          <li><span class="cross">–</span> API access</li>
+        </ul>
+        <a href="#cta" class="btn btn-ghost" style="width:100%;justify-content:center;">Get started</a>
+      </div>
+
+      <!-- Growth (featured) -->
+      <div class="pricing-card featured reveal">
+        <div class="plan-badge">Most popular</div>
+        <div class="plan-name">Growth</div>
+        <div class="plan-price">
+          <span class="currency">KWD</span>
+          <span class="amount">59</span>
+          <span class="period">/mo</span>
+        </div>
+        <p class="plan-desc">The obvious choice for businesses serious about scaling. Everything in Starter, plus tools that drive real revenue.</p>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> Unlimited conversations</li>
+          <li><span class="check">✓</span> Arabic + English</li>
+          <li><span class="check">✓</span> Full order & booking automation</li>
+          <li><span class="check">✓</span> Broadcast campaigns (10,000 contacts)</li>
+          <li><span class="check">✓</span> Analytics dashboard</li>
+          <li><span class="check">✓</span> Priority WhatsApp support</li>
+          <li><span class="check">✓</span> Custom bot persona</li>
+          <li><span class="cross">–</span> API access</li>
+        </ul>
+        <a href="#cta" class="btn btn-primary" style="width:100%;justify-content:center;">Start free 14-day trial →</a>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="pricing-card reveal">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-price">
+          <span class="amount" style="font-size:1.9rem;">Custom</span>
+        </div>
+        <p class="plan-desc">For large businesses, franchises, or government entities needing dedicated infrastructure and SLAs.</p>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> Unlimited conversations</li>
+          <li><span class="check">✓</span> Multi-number, multi-team</li>
+          <li><span class="check">✓</span> Unlimited broadcasts</li>
+          <li><span class="check">✓</span> Full API + webhooks</li>
+          <li><span class="check">✓</span> Dedicated account manager</li>
+          <li><span class="check">✓</span> Custom integrations (ERP, POS)</li>
+          <li><span class="check">✓</span> 99.9% SLA uptime</li>
+          <li><span class="check">✓</span> On-site onboarding (Kuwait)</li>
+        </ul>
+        <a href="mailto:hello@focobot.com" class="btn btn-ghost" style="width:100%;justify-content:center;">Contact sales</a>
+      </div>
+
+    </div>
+    <p style="text-align:center;margin-top:28px;font-size:.85rem;color:var(--muted);">
+      All plans: 14-day free trial · No credit card required · Cancel anytime · VAT not applicable in Kuwait
+    </p>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">What Kuwait businesses say</span>
+      <h2 class="h2">Real results.<br>Real businesses. Real growth.</h2>
+    </div>
+    <div class="testi-grid">
+
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Before Focobot we were missing 40–50 messages a day during rush hour. Now every customer gets an instant reply. Our monthly orders went up 34% in the first 60 days."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">ع</div>
+          <div>
+            <div class="testi-name">عبدالله الرشيد</div>
+            <div class="testi-role">Owner, مطعم الرشيد — Salmiya</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Setup was done in one afternoon. The Arabic responses are natural — customers think they're talking to a human. I've saved 3+ hours per day that I now spend growing the business."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">م</div>
+          <div>
+            <div class="testi-name">مريم الصباح</div>
+            <div class="testi-role">Founder, Mariam's Nails — Kuwait City</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"We were spending KWD 400/month on a customer service part-timer just for WhatsApp replies. Focobot does the same job for 59 KWD and doesn't take days off."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">ف</div>
+          <div>
+            <div class="testi-name">فيصل العجمي</div>
+            <div class="testi-role">Operations Manager, AjmaCar Rentals</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">FAQ</span>
+      <h2 class="h2">Answers before you ask.</h2>
+    </div>
+    <div class="faq-list" id="faqList">
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Is 59 KWD/month worth it for a small business?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">
+            <p>One missed dinner reservation in Kuwait averages 12–18 KWD. Three missed orders and Focobot has paid for itself. Most of our customers recover the monthly cost within the first week — especially restaurants, salons, and retail shops that get heavy evening traffic when staff are off-hours.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Does it really support Arabic — including Gulf dialect?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">
+            <p>Yes. Focobot is trained on Kuwaiti and Gulf Arabic, not just Modern Standard Arabic. It understands colloquial messages like "شو عندكم اليوم؟" and "كم سعر التوصيل؟" and responds naturally. You can also set the default language and tone for your brand.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          How long does setup take?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">
+            <p>Most businesses are live in under 24 hours. You connect your WhatsApp number, share your menu or service list, and we train the bot on your business. Our Kuwait-based onboarding team handles the technical setup — you don't need to touch a single line of code.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Is there a contract or lock-in period?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">
+            <p>No contracts, ever. Focobot is month-to-month. Cancel anytime from your dashboard and you won't be charged again. We're confident you'll stay because of the results — not because we've trapped you.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          What happens to complex questions the bot can't answer?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">
+            <p>Focobot handles 90%+ of common inquiries automatically. For complex or sensitive questions, it smoothly hands off to a human team member with full conversation context — so the customer never has to repeat themselves. You set the handoff rules.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          Does this work with my existing WhatsApp Business number?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">
+            <p>Yes. You keep your existing number and all your customer relationships. Focobot connects through the official WhatsApp Business API — the same infrastructure used by major banks and airlines worldwide. Your number, your brand, your data.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA Banner -->
+<section id="cta">
+  <div class="container">
+    <div class="cta-label label reveal">Limited Kuwait launch — act now</div>
+    <h2 class="h2 cta-heading reveal">Your competition is already<br>automating. Are you?</h2>
+    <p class="cta-sub reveal">Start your free 14-day trial today. No credit card, no contract, no technical skills needed. Just more revenue from every WhatsApp conversation.</p>
+    <div class="cta-actions reveal">
+      <a href="https://wa.me/96500000000?text=I%27d%20like%20to%20try%20Focobot" class="btn btn-primary" style="font-size:1.05rem;padding:18px 38px;" target="_blank" rel="noopener">
+        Start my free trial →
+      </a>
+      <a href="mailto:hello@focobot.com" class="btn btn-ghost">Talk to sales</a>
+    </div>
+    <p class="cta-note reveal">Only 12 early-access spots remaining this month.</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo"><span class="logo-dot"></span> Focobot</a>
+        <p>WhatsApp automation built for Kuwait businesses. Turn every message into revenue, automatically.</p>
+        <div class="footer-wa-badge" style="margin-top:16px;display:inline-flex;">
+          💬 &nbsp; Powered by WhatsApp Business API
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
           <li><a href="#features">Features</a></li>
-          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#how">How it works</a></li>
           <li><a href="#pricing">Pricing</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
-        <div class="nav-actions">
-          <a href="#pricing" class="btn btn-outline nav-cta">View Pricing</a>
-          <a href="#cta" class="btn btn-primary nav-cta">
-            <span>Start Free Trial</span>
-            <span>→</span>
-          </a>
-        </div>
-        <div class="hamburger" onclick="toggleMenu(this)" aria-label="Menu">
-          <span></span><span></span><span></span>
-        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="mailto:hello@focobot.com">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
       </div>
     </div>
-  </nav>
-
-  <!-- ══════════ HERO ══════════ -->
-  <section class="hero">
-    <div class="particles-bg" id="particles"></div>
-    <div class="hero-grid"></div>
-
-    <!-- Glow blobs -->
-    <div class="hero-glow" style="width:600px;height:600px;top:-200px;left:-200px;background:radial-gradient(circle,rgba(37,211,102,.08),transparent 65%);"></div>
-    <div class="hero-glow" style="width:400px;height:400px;bottom:-100px;right:-100px;background:radial-gradient(circle,rgba(10,79,60,.3),transparent 65%);animation-delay:2s;"></div>
-
-    <div class="container">
-      <div class="hero-inner">
-        <!-- Left -->
-        <div class="hero-left">
-          <div class="hero-eyebrow">
-            <span class="badge">🇰🇼 Built for Kuwait Businesses</span>
-          </div>
-          <h1 class="hero-title">
-            Every Missed WhatsApp<br/>
-            <span class="line2 accent">Is Revenue Walking Away</span>
-          </h1>
-          <p class="hero-sub">
-            Focobot replies to every customer in <strong>2 seconds</strong>, 24/7 — in Arabic and English. Never lose a sale to an unanswered message again.
-          </p>
-          <div class="hero-actions">
-            <a href="#cta" class="btn btn-primary">
-              <span>Get Your Bot Today</span>
-              <span>→</span>
-            </a>
-            <a href="#how-it-works" class="btn btn-outline">See How It Works</a>
-          </div>
-          <div class="hero-trust">
-            <div class="trust-avatars">
-              <span>FS</span><span>AK</span><span>MN</span><span>+</span>
-            </div>
-            <div class="trust-text">
-              Trusted by <strong>200+ Kuwait businesses</strong> — salons, clinics, restaurants &amp; more
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Chat mockup -->
-        <div class="hero-right">
-          <div class="chat-phone">
-            <span class="chat-badge">⚡ 2s avg response</span>
-            <div class="phone-frame">
-              <!-- Status bar -->
-              <div class="phone-status">
-                <span class="phone-back">‹</span>
-                <div class="phone-avatar">F</div>
-                <div class="phone-contact">
-                  <div class="phone-contact-name">Focobot Assistant</div>
-                  <div class="phone-contact-status">● Online now</div>
-                </div>
-                <div class="phone-icons">
-                  <span>📞</span><span>⋮</span>
-                </div>
-              </div>
-              <!-- Messages -->
-              <div class="chat-body" id="chatBody">
-                <div class="chat-date">Today</div>
-                <div class="msg msg-in">مرحبا، هل أنتم مفتوحين اليوم؟ 🕐 <span class="msg-arabic"></span><div class="msg-meta">9:14 AM</div></div>
-                <div class="msg msg-out">أهلاً! نعم، نحن مفتوحون من 9 صباحاً حتى 11 مساءً. كيف أقدر أساعدك؟ 😊<div class="msg-meta">9:14 AM <span class="checks">✓✓</span></div></div>
-                <div class="msg msg-in">I'd like to book an appointment for Saturday<div class="msg-meta">9:15 AM</div></div>
-                <div class="msg msg-out">Great! We have slots available at 10:00 AM, 2:00 PM, and 4:30 PM on Saturday. Which works best for you?<div class="msg-meta">9:15 AM <span class="checks">✓✓</span></div></div>
-                <div class="msg msg-in">4:30 PM please 🙏<div class="msg-meta">9:16 AM</div></div>
-                <div class="typing-indicator" id="typing">
-                  <div class="dot"></div><div class="dot"></div><div class="dot"></div>
-                </div>
-              </div>
-              <!-- Input -->
-              <div class="phone-input">
-                <input class="input-field" placeholder="Type a message…" readonly />
-                <button class="send-btn">➤</button>
-              </div>
-            </div>
-            <div class="response-time">
-              <div class="rt-dot"></div>
-              Responded in <strong style="color:var(--accent);margin:0 4px;">1.8s</strong> automatically
-            </div>
-          </div>
-        </div>
-      </div>
+    <div class="footer-bottom">
+      <span>© 2024 Focobot. All rights reserved. 🇰🇼 Made for Kuwait.</span>
+      <span>hello@focobot.com</span>
     </div>
-  </section>
+  </div>
+</footer>
 
-  <!-- ══════════ MARQUEE ══════════ -->
-  <section class="marquee-section">
-    <p class="marquee-label">Powering Kuwait Businesses Across Every Industry</p>
-    <div class="marquee-track">
-      <div class="marquee-inner" id="marqueeInner">
-        <span class="marquee-item"><span class="emoji">💇</span> Beauty Salons</span>
-        <span class="marquee-item"><span class="emoji">🏥</span> Clinics &amp; Hospitals</span>
-        <span class="marquee-item"><span class="emoji">🍔</span> Restaurants</span>
-        <span class="marquee-item"><span class="emoji">🛍️</span> Retail Shops</span>
-        <span class="marquee-item"><span class="emoji">🏋️</span> Gyms &amp; Spas</span>
-        <span class="marquee-item"><span class="emoji">🚗</span> Car Showrooms</span>
-        <span class="marquee-item"><span class="emoji">🏠</span> Real Estate</span>
-        <span class="marquee-item"><span class="emoji">📚</span> Education Centers</span>
-        <span class="marquee-item"><span class="emoji">✈️</span> Travel Agencies</span>
-        <span class="marquee-item"><span class="emoji">⚖️</span> Law Firms</span>
-        <span class="marquee-item"><span class="emoji">🛒</span> E-commerce</span>
-        <span class="marquee-item"><span class="emoji">🍰</span> Bakeries &amp; Cafes</span>
-      </div>
-      <div class="marquee-inner" aria-hidden="true">
-        <span class="marquee-item"><span class="emoji">💇</span> Beauty Salons</span>
-        <span class="marquee-item"><span class="emoji">🏥</span> Clinics &amp; Hospitals</span>
-        <span class="marquee-item"><span class="emoji">🍔</span> Restaurants</span>
-        <span class="marquee-item"><span class="emoji">🛍️</span> Retail Shops</span>
-        <span class="marquee-item"><span class="emoji">🏋️</span> Gyms &amp; Spas</span>
-        <span class="marquee-item"><span class="emoji">🚗</span> Car Showrooms</span>
-        <span class="marquee-item"><span class="emoji">🏠</span> Real Estate</span>
-        <span class="marquee-item"><span class="emoji">📚</span> Education Centers</span>
-        <span class="marquee-item"><span class="emoji">✈️</span> Travel Agencies</span>
-        <span class="marquee-item"><span class="emoji">⚖️</span> Law Firms</span>
-        <span class="marquee-item"><span class="emoji">🛒</span> E-commerce</span>
-        <span class="marquee-item"><span class="emoji">🍰</span> Bakeries &amp; Cafes</span>
-      </div>
-    </div>
-  </section>
+<script>
+  /* ── Navbar scroll ───────────────────────────────────────── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
 
-  <!-- ══════════ STATS ══════════ -->
-  <section class="stats-section">
-    <div class="container">
-      <div class="stats-grid">
-        <div class="stat-card reveal">
-          <span class="stat-number" data-target="500">0</span>
-          <div class="stat-label">Messages automated daily per business</div>
-        </div>
-        <div class="stat-card reveal">
-          <span class="stat-number" data-target="2" data-suffix="s">0</span>
-          <div class="stat-label">Average response time — faster than any human</div>
-        </div>
-        <div class="stat-card reveal">
-          <span class="stat-number" data-target="98" data-suffix="%">0</span>
-          <div class="stat-label">Customer satisfaction rating across all bots</div>
-        </div>
-        <div class="stat-card reveal">
-          <span class="stat-number" data-target="200" data-suffix="+">0</span>
-          <div class="stat-label">Kuwait businesses powered by Focobot</div>
-        </div>
-      </div>
-    </div>
-  </section>
+  /* ── Mobile menu ─────────────────────────────────────────── */
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
 
-  <!-- ══════════ FEATURES ══════════ -->
-  <section class="features-section" id="features">
-    <div class="container">
-      <div class="section-label"><span class="badge">What Focobot Does</span></div>
-      <h2 class="section-title">Turn WhatsApp Into Your <span class="accent">Best Salesperson</span></h2>
-      <p class="section-sub">Every feature is designed to convert conversations into customers — automatically, around the clock.</p>
-      <div class="features-grid">
-        <div class="feature-card reveal">
-          <div class="feature-icon">🤖</div>
-          <h3 class="feature-title">AI-Powered Smart Replies</h3>
-          <p class="feature-desc">Understands customer intent in both Arabic and English. Answers product questions, handles complaints, and qualifies leads — without you lifting a finger.</p>
-          <div class="feature-outcome">📈 Businesses see 40% more bookings in week one</div>
-        </div>
-        <div class="feature-card reveal" style="transition-delay:.08s">
-          <div class="feature-icon">📅</div>
-          <h3 class="feature-title">Automated Booking &amp; Appointments</h3>
-          <p class="feature-desc">Customers pick a time slot directly in WhatsApp. Focobot sends confirmations, reminders, and rescheduling links — no-shows drop dramatically.</p>
-          <div class="feature-outcome">📉 60% fewer no-shows with automated reminders</div>
-        </div>
-        <div class="feature-card reveal" style="transition-delay:.16s">
-          <div class="feature-icon">🌙</div>
-          <h3 class="feature-title">24/7 Always-On Coverage</h3>
-          <p class="feature-desc">Your bot never sleeps, calls in sick, or misses a message. Capture late-night inquiries and holiday traffic that would otherwise vanish into silence.</p>
-          <div class="feature-outcome">⏰ Capture the 35% of inquiries that come after hours</div>
-        </div>
-        <div class="feature-card reveal" style="transition-delay:.24s">
-          <div class="feature-icon">🌐</div>
-          <h3 class="feature-title">Bilingual Arabic &amp; English</h3>
-          <p class="feature-desc">Automatically detects the customer's language and responds naturally. Perfect Arabic script, not broken Google Translate — your brand stays professional.</p>
-          <div class="feature-outcome">🗣️ Serve 100% of your Kuwait audience fluently</div>
-        </div>
-        <div class="feature-card reveal" style="transition-delay:.32s">
-          <div class="feature-icon">📊</div>
-          <h3 class="feature-title">Live Analytics Dashboard</h3>
-          <p class="feature-desc">See exactly which messages convert, what questions customers ask most, and when your peak hours are. Data to make smarter business decisions every week.</p>
-          <div class="feature-outcome">📋 Know your busiest hours and best-selling services</div>
-        </div>
-        <div class="feature-card reveal" style="transition-delay:.4s">
-          <div class="feature-icon">🔗</div>
-          <h3 class="feature-title">Seamless Human Handoff</h3>
-          <p class="feature-desc">When a conversation needs a human touch, Focobot passes it to your team instantly — with full chat history. No customer ever feels left in the dark.</p>
-          <div class="feature-outcome">🤝 Complex enquiries handled without friction</div>
-        </div>
-      </div>
-    </div>
-  </section>
+  /* ── Particles ───────────────────────────────────────────── */
+  (function() {
+    const container = document.getElementById('particles');
+    const count = 28;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 4 + 2;
+      p.style.cssText = `
+        width:${size}px; height:${size}px;
+        left:${Math.random() * 100}%;
+        bottom:${Math.random() * 60}%;
+        opacity:${Math.random() * .6 + .2};
+        animation-duration:${Math.random() * 6 + 4}s;
+        animation-delay:${Math.random() * 6}s;
+      `;
+      container.appendChild(p);
+    }
+  })();
 
-  <!-- ══════════ HOW IT WORKS ══════════ -->
-  <section class="hiw-section" id="how-it-works">
-    <div class="container">
-      <div class="section-label"><span class="badge">Setup in 48 Hours</span></div>
-      <h2 class="section-title">Live in <span class="accent">3 Simple Steps</span></h2>
-      <p class="section-sub">We do the heavy lifting. You just approve it and watch the messages roll in.</p>
-      <div class="hiw-steps">
-        <div class="hiw-step reveal">
-          <div class="step-num">1</div>
-          <h3 class="step-title">Tell Us About Your Business</h3>
-          <p class="step-desc">Fill in a short form about your services, working hours, pricing, and FAQs. Takes 15 minutes — we'll guide you through every field.</p>
-          <span class="step-time">⏱ 15 minutes</span>
-        </div>
-        <div class="hiw-step reveal" style="transition-delay:.12s">
-          <div class="step-num">2</div>
-          <h3 class="step-title">We Build &amp; Train Your Bot</h3>
-          <p class="step-desc">Our team configures your personalised Focobot, trains it on your products and tone, then puts it through 50 test conversations before launch.</p>
-          <span class="step-time">⏱ 24–48 hours</span>
-        </div>
-        <div class="hiw-step reveal" style="transition-delay:.24s">
-          <div class="step-num">3</div>
-          <h3 class="step-title">Go Live &amp; Grow Revenue</h3>
-          <p class="step-desc">Connect it to your WhatsApp Business number. From that moment on, every customer message gets an instant, intelligent reply — even at 3 AM.</p>
-          <span class="step-time">⏱ Instant go-live</span>
-        </div>
-      </div>
-    </div>
-  </section>
+  /* ── Marquee ─────────────────────────────────────────────── */
+  (function() {
+    const businesses = [
+      'Restaurants', 'Beauty Salons', 'Car Rentals', 'Clinics & Pharmacies',
+      'Retail Shops', 'Real Estate', 'Catering', 'Gyms & Spas',
+      'Tailors & Boutiques', 'Delivery Services', 'Electronics', 'Hotels',
+    ];
+    const track = document.getElementById('marqueeTrack');
+    const html = businesses.map(b => `<div class="marquee-item"><span class="dot"></span>${b}</div>`).join('');
+    track.innerHTML = html + html; // duplicate for seamless loop
+  })();
 
-  <!-- ══════════ PRICING ══════════ -->
-  <section class="pricing-section" id="pricing">
-    <div class="container">
-      <div class="section-label"><span class="badge">Simple, Transparent Pricing</span></div>
-      <h2 class="section-title">Pick the Plan That Pays <span class="accent">For Itself</span></h2>
-      <p class="section-sub">No hidden fees. No long contracts. Cancel anytime. All prices in Kuwaiti Dinar (KWD) — billed monthly.</p>
-      <div class="pricing-grid">
-        <!-- Starter -->
-        <div class="pricing-card reveal">
-          <div class="pricing-plan">Starter</div>
-          <div class="pricing-price"><sup>KWD</sup>29<span class="period"> / mo</span></div>
-          <p class="pricing-desc">Perfect for solo businesses &amp; small shops getting started with automation.</p>
-          <ul class="pricing-features">
-            <li><span class="check">✓</span> Up to 300 automated messages/mo</li>
-            <li><span class="check">✓</span> Arabic &amp; English support</li>
-            <li><span class="check">✓</span> Business hours auto-reply</li>
-            <li><span class="check">✓</span> Basic FAQ bot</li>
-            <li><span class="check">✓</span> 1 WhatsApp number</li>
-            <li class="disabled"><span class="dash">–</span> Booking &amp; appointments</li>
-            <li class="disabled"><span class="dash">–</span> Analytics dashboard</li>
-            <li class="disabled"><span class="dash">–</span> Human handoff</li>
-          </ul>
-          <a href="#cta" class="btn btn-outline pricing-btn">Start Free Trial</a>
-          <p class="pricing-note">14-day free trial · no card needed</p>
-        </div>
-        <!-- Growth — Featured -->
-        <div class="pricing-card featured reveal" style="transition-delay:.1s">
-          <div class="popular-badge">⭐ Most Popular</div>
-          <div class="pricing-plan">Growth</div>
-          <div class="pricing-price"><sup>KWD</sup>59<span class="period"> / mo</span></div>
-          <p class="pricing-desc">The obvious choice for established businesses serious about growth and customer experience.</p>
-          <ul class="pricing-features">
-            <li><span class="check">✓</span> <strong>Unlimited</strong> automated messages</li>
-            <li><span class="check">✓</span> Arabic &amp; English support</li>
-            <li><span class="check">✓</span> 24/7 always-on coverage</li>
-            <li><span class="check">✓</span> Booking &amp; appointment system</li>
-            <li><span class="check">✓</span> Full analytics dashboard</li>
-            <li><span class="check">✓</span> Human handoff with history</li>
-            <li><span class="check">✓</span> Up to 3 WhatsApp numbers</li>
-            <li><span class="check">✓</span> Priority support (2h response)</li>
-          </ul>
-          <a href="#cta" class="btn btn-primary pricing-btn">Start Free Trial</a>
-          <p class="pricing-note">14-day free trial · no card needed</p>
-        </div>
-        <!-- Enterprise -->
-        <div class="pricing-card reveal" style="transition-delay:.2s">
-          <div class="pricing-plan">Enterprise</div>
-          <div class="pricing-price" style="font-size:2.2rem">Custom</div>
-          <p class="pricing-desc">For multi-branch businesses, franchises, and enterprises needing a bespoke solution.</p>
-          <ul class="pricing-features">
-            <li><span class="check">✓</span> Everything in Growth</li>
-            <li><span class="check">✓</span> Unlimited WhatsApp numbers</li>
-            <li><span class="check">✓</span> CRM &amp; POS integration</li>
-            <li><span class="check">✓</span> Custom AI training</li>
-            <li><span class="check">✓</span> Dedicated account manager</li>
-            <li><span class="check">✓</span> SLA guarantees</li>
-            <li><span class="check">✓</span> On-site onboarding (Kuwait)</li>
-            <li><span class="check">✓</span> White-label option</li>
-          </ul>
-          <a href="https://wa.me/96512345678?text=Hi%2C%20I%27m%20interested%20in%20Focobot%20Enterprise" class="btn btn-outline pricing-btn" target="_blank" rel="noopener">Talk to Sales</a>
-          <p class="pricing-note">Tailored quote within 24 hours</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  /* ── WhatsApp chat animation ─────────────────────────────── */
+  (function() {
+    const messages = [
+      { type: 'in',  text: 'السلام عليكم، شو عندكم اليوم؟', delay: 400 },
+      { type: 'out', text: 'وعليكم السلام! 🌟 أهلاً بك في مطعمنا\n\nعندنا اليوم:\n🍖 مشاوي طازجة\n🍚 مجبوس دجاج\n🥗 سلطات متنوعة\n\nتبي تطلب؟', delay: 1200 },
+      { type: 'in',  text: 'How much is delivery to Salmiya?', delay: 2600 },
+      { type: 'out', text: 'Delivery to Salmiya is 1.5 KWD 🚗\nFree delivery on orders above 15 KWD!\n\nMinimum order: 8 KWD\nEstimated time: 25–35 mins ⏱', delay: 3400 },
+      { type: 'in',  text: 'Great! I\'ll take the مجبوس دجاج please', delay: 5000 },
+      { type: 'typing', delay: 5800 },
+      { type: 'out', text: '✅ Order confirmed!\n\nمجبوس دجاج — 3.5 KWD\nDelivery — 1.5 KWD\nTotal — 5 KWD\n\nPay via KNET or cash on delivery.\nYour order will arrive in ~30 mins! 🎉', delay: 6600 },
+    ];
 
-  <!-- ══════════ TESTIMONIALS ══════════ -->
-  <section class="testimonials-section" id="testimonials">
-    <div class="container">
-      <div class="section-label"><span class="badge">Real Kuwait Businesses</span></div>
-      <h2 class="section-title">What Our Customers <span class="accent">Say</span></h2>
-      <p class="section-sub">From salons in Salmiya to clinics in Hawalli — hear from businesses just like yours.</p>
-      <div class="testimonials-grid">
-        <div class="testimonial-card reveal">
-          <div class="stars">★★★★★</div>
-          <p class="testimonial-text">"Before Focobot, I was losing bookings every night because I couldn't reply after 9 PM. Now the bot handles everything. My salon is fully booked three weeks ahead — something that never happened before."</p>
-          <div class="testimonial-author">
-            <div class="author-avatar" style="background:#25D366">فا</div>
-            <div>
-              <div class="author-name">Fatima Al-Rashidi</div>
-              <div class="author-biz">Lumière Beauty Salon, Salmiya</div>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial-card reveal" style="transition-delay:.1s">
-          <div class="stars">★★★★★</div>
-          <p class="testimonial-text">"Our clinic used to miss 20–30 appointment requests per week. With Focobot, we now capture every single one. The Arabic replies are natural and professional — patients love it."</p>
-          <div class="testimonial-author">
-            <div class="author-avatar" style="background:#128C7E">دك</div>
-            <div>
-              <div class="author-name">Dr. Khalid Al-Mutairi</div>
-              <div class="author-biz">Al-Nour Medical Center, Hawalli</div>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial-card reveal" style="transition-delay:.2s">
-          <div class="stars">★★★★★</div>
-          <p class="testimonial-text">"I run three restaurant branches and managing WhatsApp was a nightmare. Focobot handles orders, delivery questions, and reservation requests across all three. It paid for itself in the first week."</p>
-          <div class="testimonial-author">
-            <div class="author-avatar" style="background:#0a4f3c">مع</div>
-            <div>
-              <div class="author-name">Mohammad Al-Ajmi</div>
-              <div class="author-biz">Bayt Al-Shawerma, 3 Locations</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    const chatBody = document.getElementById('chatBody');
+    let typingEl = null;
 
-  <!-- ══════════ FAQ ══════════ -->
-  <section class="faq-section" id="faq">
-    <div class="container">
-      <div class="section-label"><span class="badge">Common Questions</span></div>
-      <h2 class="section-title">Everything You <span class="accent">Need to Know</span></h2>
-      <p class="section-sub">Still unsure? These are the questions we hear most from Kuwait businesses before they sign up.</p>
-      <div class="faq-list">
-        <div class="faq-item">
-          <div class="faq-q" onclick="toggleFaq(this)">
-            <span>Is 29 KWD per month really worth it?</span>
-            <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-a">
-            <div class="faq-a-inner">If your bot captures just one extra booking or sale per week that you'd have otherwise missed, it's already paid for itself. Most Starter customers recover the subscription cost within the first 3 days. The Growth plan at 59 KWD is the equivalent of a part-time employee — except it works 24/7 and never makes a mistake.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q" onclick="toggleFaq(this)">
-            <span>Does it really understand Arabic properly?</span>
-            <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-a">
-            <div class="faq-a-inner">Yes — genuine, natural Arabic including Gulf dialect. Not machine-translated English. We train each bot specifically on your business vocabulary and tone in both languages. It detects which language the customer is writing in and responds accordingly, mid-conversation if needed.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q" onclick="toggleFaq(this)">
-            <span>How long does setup take?</span>
-            <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-a">
-            <div class="faq-a-inner">Most businesses are live within 24–48 hours. You fill in a 15-minute questionnaire about your services and tone. We build, train, and test the bot. You review and approve it. Then we connect it to your WhatsApp Business number and you're live. No technical knowledge needed from your side.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q" onclick="toggleFaq(this)">
-            <span>Am I locked into a contract?</span>
-            <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-a">
-            <div class="faq-a-inner">No contracts, no lock-in. Pay month to month. Cancel anytime with no penalty. We're confident you'll stay because of results — not because of paperwork.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q" onclick="toggleFaq(this)">
-            <span>What happens when a customer asks something the bot doesn't know?</span>
-            <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-a">
-            <div class="faq-a-inner">On Growth and Enterprise plans, the bot gracefully hands off to your team with a full transcript so your staff can pick up seamlessly. On Starter, it sends a polite message saying a team member will be in touch, and flags the conversation for you. No customer is ever left hanging with an error message.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q" onclick="toggleFaq(this)">
-            <span>Do I need a special WhatsApp number or account?</span>
-            <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-a">
-            <div class="faq-a-inner">You need a WhatsApp Business account — which is free and takes about 10 minutes to set up if you don't have one. Focobot connects to your existing business number, so your customers message the same number they already know. We guide you through the connection process step by step.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    function addMsg(msg, animDelay) {
+      return new Promise(resolve => {
+        setTimeout(() => {
+          if (typingEl) { typingEl.remove(); typingEl = null; }
+          if (msg.type === 'typing') {
+            typingEl = document.createElement('div');
+            typingEl.className = 'typing-indicator';
+            typingEl.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+            chatBody.appendChild(typingEl);
+          } else {
+            const el = document.createElement('div');
+            el.className = `msg msg-${msg.type}`;
+            el.style.animationDelay = '0s';
+            const lines = msg.text.replace(/\n/g, '<br>');
+            el.innerHTML = lines
+              + `<div class="msg-time">${new Date().toLocaleTimeString('en-KW',{hour:'2-digit',minute:'2-digit'})}${msg.type === 'out' ? ' <span class="ticks">✓✓</span>' : ''}</div>`;
+            chatBody.appendChild(el);
+          }
+          chatBody.scrollTop = chatBody.scrollHeight;
+          resolve();
+        }, animDelay);
+      });
+    }
 
-  <!-- ══════════ CTA BANNER ══════════ -->
-  <section class="cta-section" id="cta">
-    <div class="container">
-      <div class="cta-inner">
-        <div class="section-label"><span class="badge" style="border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.8);">Limited Kuwait Launch Spots</span></div>
-        <h2 class="cta-title">Stop Leaving Money on <span class="accent">WhatsApp</span></h2>
-        <p class="cta-sub">Start your 14-day free trial today. No credit card. No contract. Your bot could be live by tomorrow morning.</p>
-        <div class="cta-actions">
-          <a href="https://wa.me/96512345678?text=Hi%2C%20I%27d%20like%20to%20start%20my%20free%20trial%20with%20Focobot" class="btn btn-primary" target="_blank" rel="noopener">
-            <span>💬 Start Free Trial on WhatsApp</span>
-          </a>
-          <a href="mailto:hello@focobot.com" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.3);">
-            Email Us Instead
-          </a>
-        </div>
-        <div>
-          <div class="urgency">
-            <div class="urgency-dot"></div>
-            <span>Only <strong style="color:var(--accent);">12 spots</strong> left in this month's Kuwait onboarding batch</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    function runChat() {
+      chatBody.innerHTML = '';
+      messages.forEach(msg => addMsg(msg, msg.delay));
+      setTimeout(runChat, 10000);
+    }
+    runChat();
+  })();
 
-  <!-- ══════════ FOOTER ══════════ -->
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="#" class="nav-logo">
-            <div class="logo-icon">💬</div>
-            Focobot
-          </a>
-          <p>Kuwait's leading WhatsApp automation platform for businesses that refuse to miss a single customer message.</p>
-          <div class="footer-social">
-            <a href="#" class="social-btn" aria-label="Instagram">📸</a>
-            <a href="#" class="social-btn" aria-label="Twitter">🐦</a>
-            <a href="#" class="social-btn" aria-label="LinkedIn">💼</a>
-            <a href="#" class="social-btn" aria-label="WhatsApp">💬</a>
-          </div>
-        </div>
-        <div class="footer-col">
-          <h4>Product</h4>
-          <ul>
-            <li><a href="#features">Features</a></li>
-            <li><a href="#pricing">Pricing</a></li>
-            <li><a href="#how-it-works">How it Works</a></li>
-            <li><a href="#faq">FAQ</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Company</h4>
-          <ul>
-            <li><a href="#">About Us</a></li>
-            <li><a href="#">Blog</a></li>
-            <li><a href="#">Careers</a></li>
-            <li><a href="#">Contact</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="#">Privacy Policy</a></li>
-            <li><a href="#">Terms of Service</a></li>
-            <li><a href="#">Cookie Policy</a></li>
-            <li><a href="#">GDPR</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>© 2025 Focobot. All rights reserved. Made with ❤️ in Kuwait 🇰🇼</p>
-        <div class="footer-lang">
-          <button class="lang-btn active" onclick="setLang('en')">EN</button>
-          <button class="lang-btn" onclick="setLang('ar')">عربي</button>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    // ── Particles ──
-    (function(){
-      const container = document.getElementById('particles');
-      const count = 20;
-      for (let i = 0; i < count; i++) {
-        const p = document.createElement('div');
-        p.className = 'particle';
-        const size = Math.random() * 160 + 40;
-        const x = Math.random() * 100;
-        const y = Math.random() * 100;
-        const dur = (Math.random() * 10 + 6) + 's';
-        const delay = (Math.random() * 6) + 's';
-        const tx1 = (Math.random() * 60 - 30) + 'px';
-        const ty1 = (Math.random() * 60 - 30) + 'px';
-        const tx2 = (Math.random() * 60 - 30) + 'px';
-        const ty2 = (Math.random() * 60 - 30) + 'px';
-        p.style.cssText = `width:${size}px;height:${size}px;left:${x}%;top:${y}%;opacity:${Math.random()*.4+.1};--dur:${dur};--delay:${delay};--tx1:${tx1};--ty1:${ty1};--tx2:${tx2};--ty2:${ty2};filter:blur(${size/3}px);`;
-        container.appendChild(p);
+  /* ── Reveal on scroll ────────────────────────────────────── */
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.transitionDelay = `${(i % 3) * 0.1}s`;
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
       }
-    })();
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
 
-    // ── Scroll reveal ──
-    const revealObs = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
-
-    // ── Stats counter ──
-    function animateCount(el) {
-      const target = parseInt(el.dataset.target, 10);
-      const suffix = el.dataset.suffix || '+';
-      const duration = 1500;
-      const start = performance.now();
-      function step(now) {
-        const elapsed = now - start;
-        const progress = Math.min(elapsed / duration, 1);
+  /* ── Animated counters ───────────────────────────────────── */
+  const countEls = document.querySelectorAll('[data-count]');
+  const countObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = +el.dataset.count;
+      const suffix = el.dataset.suffix || '';
+      let start = 0;
+      const duration = 1600;
+      const step = timestamp => {
+        if (!start) start = timestamp;
+        const progress = Math.min((timestamp - start) / duration, 1);
         const ease = 1 - Math.pow(1 - progress, 3);
-        const val = Math.round(ease * target);
-        el.textContent = val + (progress === 1 ? suffix : '');
+        el.textContent = Math.round(ease * target) + suffix;
         if (progress < 1) requestAnimationFrame(step);
-      }
+      };
       requestAnimationFrame(step);
+      countObserver.unobserve(el);
+    });
+  }, { threshold: 0.4 });
+  countEls.forEach(el => countObserver.observe(el));
+
+  /* ── FAQ accordion ───────────────────────────────────────── */
+  document.getElementById('faqList').addEventListener('click', e => {
+    const btn = e.target.closest('.faq-q');
+    if (!btn) return;
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
     }
-    const statObs = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          animateCount(e.target.querySelector('.stat-number'));
-          statObs.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.5 });
-    document.querySelectorAll('.stat-card').forEach(el => statObs.observe(el));
+  });
 
-    // ── FAQ accordion ──
-    function toggleFaq(btn) {
-      const answer = btn.nextElementSibling;
-      const isOpen = btn.classList.contains('open');
-      document.querySelectorAll('.faq-q.open').forEach(q => {
-        q.classList.remove('open');
-        q.nextElementSibling.classList.remove('open');
-      });
-      if (!isOpen) {
-        btn.classList.add('open');
-        answer.classList.add('open');
-      }
-    }
-
-    // ── Hamburger ──
-    function toggleMenu(el) {
-      el.classList.toggle('active');
-    }
-
-    // ── Language toggle (stub) ──
-    function setLang(lang) {
-      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-      event.target.classList.add('active');
-    }
-
-    // ── Chat typing animation ──
-    (function(){
-      const body = document.getElementById('chatBody');
-      const typing = document.getElementById('typing');
-      let step = 0;
-      const finalMsg = { text: '✅ Your appointment is confirmed for Saturday at 4:30 PM. We\'ll send a reminder the day before. See you then! 😊', out: true };
-      setTimeout(function showReply() {
-        if (step === 0) {
-          body.appendChild(typing);
-          step = 1;
-          setTimeout(showReply, 2200);
-        } else {
-          typing.remove();
-          const msg = document.createElement('div');
-          msg.className = 'msg msg-out';
-          msg.innerHTML = finalMsg.text + '<div class="msg-meta">9:16 AM <span class="checks">✓✓</span></div>';
-          body.appendChild(msg);
-          body.scrollTop = body.scrollHeight;
-        }
-      }, 2800);
-    })();
-
-    // ── Smooth nav active state ──
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-links a');
-    window.addEventListener('scroll', () => {
-      let current = '';
-      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
-      navLinks.forEach(a => {
-        a.style.color = a.getAttribute('href') === '#' + current ? 'var(--text)' : '';
-      });
-    }, { passive: true });
-  </script>
+  /* ── Feature card mouse-glow ────────────────────────────── */
+  document.querySelectorAll('.feature-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((e.clientX - rect.left) / rect.width * 100) + '%');
+      card.style.setProperty('--my', ((e.clientY - rect.top) / rect.height * 100) + '%');
+    });
+  });
+</script>
 </body>
 </html>
