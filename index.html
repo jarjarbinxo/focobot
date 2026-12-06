@@ -7,24 +7,26 @@
   <meta property="og:title" content="Focobot | WhatsApp Automation for Kuwait Businesses" />
   <meta property="og:description" content="Stop losing customers to unanswered WhatsApp messages. Focobot replies in 2 seconds, 24/7, in Arabic and English." />
   <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="robots" content="index, follow" />
   <title>Focobot | WhatsApp Automation for Kuwait Businesses</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
   <style>
-    /* ── Reset & tokens ── */
+    /* ══ Reset & tokens ══ */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg-hero: #071f18;
-      --bg-dark: #0b2a1f;
-      --bg-mid:  #0d3326;
-      --primary: #0a4f3c;
-      --accent:  #25D366;
-      --accent2: #128C7E;
-      --text:    #e8f5f0;
-      --muted:   #7ab39a;
-      --glass-bg: rgba(255,255,255,.04);
-      --glass-border: rgba(37,211,102,.15);
+      --bg-hero:  #071f18;
+      --bg-dark:  #0b2a1f;
+      --bg-mid:   #0d3326;
+      --primary:  #0a4f3c;
+      --accent:   #25D366;
+      --accent2:  #128C7E;
+      --text:     #e8f5f0;
+      --muted:    #7ab39a;
+      --glass-bg:     rgba(255,255,255,.045);
+      --glass-border: rgba(37,211,102,.16);
       --radius: 18px;
       --transition: .35s cubic-bezier(.4,0,.2,1);
     }
@@ -36,16 +38,25 @@
       line-height: 1.65;
       overflow-x: hidden;
     }
-    h1,h2,h3,h4 { font-family: 'Syne', sans-serif; line-height: 1.15; }
+    h1,h2,h3,h4 { font-family: 'Syne', sans-serif; line-height: 1.12; }
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
     ::selection { background: var(--accent); color: #071f18; }
 
-    /* ── Utility ── */
+    /* ══ Scroll progress ══ */
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; z-index: 9999;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      width: 0%; transition: width .1s linear;
+      box-shadow: 0 0 10px rgba(37,211,102,.6);
+    }
+
+    /* ══ Utility ══ */
     .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
     .accent { color: var(--accent); }
     .badge {
-      display: inline-block; padding: 6px 16px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 16px; border-radius: 999px;
       border: 1px solid var(--glass-border);
       background: rgba(37,211,102,.08);
       font-size: .78rem; font-weight: 600; letter-spacing: .08em;
@@ -57,49 +68,53 @@
       padding: 15px 32px; border-radius: 999px;
       font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 1rem;
       cursor: pointer; border: none; transition: var(--transition);
+      white-space: nowrap;
     }
     .btn-primary {
       background: var(--accent); color: #071f18;
       box-shadow: 0 0 32px rgba(37,211,102,.4);
     }
-    .btn-primary:hover { background: #1fca5a; transform: translateY(-2px); box-shadow: 0 0 48px rgba(37,211,102,.6); }
+    .btn-primary:hover { background: #1fca5a; transform: translateY(-2px); box-shadow: 0 0 54px rgba(37,211,102,.65); }
     .btn-outline {
       background: transparent; color: var(--text);
       border: 1.5px solid rgba(255,255,255,.2);
     }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
     .section-label { text-align: center; margin-bottom: 16px; }
-    .section-title { text-align: center; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 20px; }
-    .section-sub { text-align: center; color: var(--muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto 60px; }
+    .section-title { text-align: center; font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 800; margin-bottom: 20px; }
+    .section-sub { text-align: center; color: var(--muted); font-size: 1.08rem; max-width: 600px; margin: 0 auto 60px; }
 
-    /* ── Animations ── */
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-    @keyframes pulse-glow { 0%,100% { box-shadow: 0 0 32px rgba(37,211,102,.3); } 50% { box-shadow: 0 0 64px rgba(37,211,102,.6); } }
-    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    @keyframes typing-dot { 0%,80%,100% { transform: scale(0); opacity: .4; } 40% { transform: scale(1); opacity: 1; } }
+    /* ══ Animations ══ */
+    @keyframes fadeUp    { from { opacity:0; transform:translateY(36px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeIn    { from { opacity:0; } to { opacity:1; } }
+    @keyframes float     { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);} }
+    @keyframes pulse-glow{ 0%,100%{box-shadow:0 0 32px rgba(37,211,102,.3);} 50%{box-shadow:0 0 64px rgba(37,211,102,.65);} }
+    @keyframes marquee   { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+    @keyframes typing-dot{ 0%,80%,100%{transform:scale(0);opacity:.4;} 40%{transform:scale(1);opacity:1;} }
     @keyframes particle-float {
-      0%   { transform: translate(0,0) scale(1); opacity: .6; }
-      33%  { transform: translate(var(--tx1),var(--ty1)) scale(1.2); opacity: .9; }
-      66%  { transform: translate(var(--tx2),var(--ty2)) scale(.8); opacity: .5; }
-      100% { transform: translate(0,0) scale(1); opacity: .6; }
+      0%  {transform:translate(0,0) scale(1);opacity:.6;}
+      33% {transform:translate(var(--tx1),var(--ty1)) scale(1.25);opacity:.9;}
+      66% {transform:translate(var(--tx2),var(--ty2)) scale(.8);opacity:.45;}
+      100%{transform:translate(0,0) scale(1);opacity:.6;}
     }
-    @keyframes glow-ring { 0%,100% { opacity: .3; transform: scale(1); } 50% { opacity: .7; transform: scale(1.05); } }
-    @keyframes slide-in-left { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
-    @keyframes check-appear { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
-    @keyframes countUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes glow-ring { 0%,100%{opacity:.3;transform:scale(1);} 50%{opacity:.7;transform:scale(1.06);} }
+    @keyframes slide-in-left { from{opacity:0;transform:translateX(-18px);} to{opacity:1;transform:translateX(0);} }
+    @keyframes check-appear  { from{opacity:0;transform:scale(0);} to{opacity:1;transform:scale(1);} }
+    @keyframes spin-slow     { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+    @keyframes notification-in{ from{opacity:0;transform:translateX(120px) scale(.9);} to{opacity:1;transform:translateX(0) scale(1);} }
+    @keyframes notification-out{ from{opacity:1;transform:translateX(0) scale(1);} to{opacity:0;transform:translateX(120px) scale(.9);} }
+    @keyframes ring-rotate { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+    @keyframes shimmer { 0%{background-position:200% center;} 100%{background-position:-200% center;} }
 
-    .reveal { opacity: 0; transform: translateY(32px); transition: opacity .6s ease, transform .6s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal { opacity:0; transform:translateY(32px); transition:opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
 
-    /* ── Navbar ── */
+    /* ══ Navbar ══ */
     nav {
       position: sticky; top: 0; z-index: 100;
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
       border-bottom: 1px solid rgba(37,211,102,.1);
-      background: rgba(7,31,24,.85);
+      background: rgba(7,31,24,.88);
       transition: var(--transition);
     }
     .nav-inner {
@@ -117,47 +132,93 @@
     }
     .nav-links { display: flex; gap: 36px; list-style: none; }
     .nav-links a { color: var(--muted); font-size: .92rem; font-weight: 500; transition: color .2s; }
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
     .nav-actions { display: flex; gap: 12px; align-items: center; }
     .nav-cta { padding: 10px 24px; font-size: .9rem; }
-    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
-    .hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: var(--transition); }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px;
+      background: none; border: none;
+    }
+    .hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: var(--transition); display: block; }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
 
-    /* ── Hero ── */
+    /* ══ Mobile menu ══ */
+    .mobile-menu {
+      position: fixed; top: 72px; left: 0; right: 0; z-index: 99;
+      background: rgba(7,31,24,.97); backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(37,211,102,.12);
+      padding: 24px; display: none; flex-direction: column; gap: 8px;
+      transform: translateY(-8px); opacity: 0; transition: var(--transition);
+    }
+    .mobile-menu.open { display: flex; transform: translateY(0); opacity: 1; }
+    .mobile-menu a { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 1rem; color: var(--text); }
+    .mobile-menu a:last-child { border-bottom: none; }
+
+    /* ══ Social proof notification ══ */
+    .social-proof-popup {
+      position: fixed; bottom: 100px; left: 24px; z-index: 200;
+      background: var(--bg-dark); border: 1px solid var(--glass-border);
+      border-radius: 14px; padding: 14px 18px; max-width: 280px;
+      display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.4), 0 0 0 1px rgba(37,211,102,.08);
+      opacity: 0; pointer-events: none;
+    }
+    .social-proof-popup.show { animation: notification-in .5s ease forwards; }
+    .social-proof-popup.hide { animation: notification-out .4s ease forwards; }
+    .sp-icon { width: 40px; height: 40px; border-radius: 50%; background: rgba(37,211,102,.12); display: grid; place-items: center; font-size: 1rem; flex-shrink: 0; }
+    .sp-text { font-size: .82rem; line-height: 1.4; }
+    .sp-text strong { color: var(--accent); }
+    .sp-time { font-size: .72rem; color: var(--muted); margin-top: 2px; }
+
+    /* ══ WhatsApp FAB ══ */
+    .whatsapp-fab {
+      position: fixed; bottom: 28px; right: 28px; z-index: 200;
+      width: 60px; height: 60px; border-radius: 50%;
+      background: var(--accent); display: grid; place-items: center;
+      font-size: 1.8rem; box-shadow: 0 6px 24px rgba(37,211,102,.5);
+      animation: pulse-glow 2.5s ease-in-out infinite;
+      transition: transform .2s;
+    }
+    .whatsapp-fab:hover { transform: scale(1.1); }
+
+    /* ══ Hero ══ */
     .hero {
       position: relative; overflow: hidden; min-height: 100vh;
-      display: flex; align-items: center; padding: 100px 0 80px;
+      display: flex; align-items: center; padding: 100px 0 90px;
     }
-    .particles-bg {
-      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
-    }
+    .particles-bg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
     .particle {
       position: absolute; border-radius: 50%;
-      background: radial-gradient(circle, rgba(37,211,102,.8) 0%, transparent 70%);
-      animation: particle-float var(--dur, 8s) ease-in-out infinite var(--delay, 0s);
+      background: radial-gradient(circle, rgba(37,211,102,.75) 0%, transparent 70%);
+      animation: particle-float var(--dur,8s) ease-in-out infinite var(--delay,0s);
     }
     .hero-grid {
       position: absolute; inset: 0;
-      background-image: linear-gradient(rgba(37,211,102,.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(37,211,102,.03) 1px, transparent 1px);
-      background-size: 60px 60px;
+      background-image: linear-gradient(rgba(37,211,102,.025) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(37,211,102,.025) 1px, transparent 1px);
+      background-size: 64px 64px;
     }
-    .hero-glow {
-      position: absolute; border-radius: 50%; pointer-events: none;
-      animation: glow-ring 4s ease-in-out infinite;
-    }
+    .hero-glow { position: absolute; border-radius: 50%; pointer-events: none; animation: glow-ring 4s ease-in-out infinite; }
     .hero-inner {
       position: relative; z-index: 2;
       display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
     }
     .hero-left { animation: fadeUp .8s ease both; }
-    .hero-eyebrow { margin-bottom: 20px; }
+    .hero-eyebrow { margin-bottom: 22px; }
     .hero-title {
-      font-size: clamp(2.5rem, 5vw, 3.8rem); font-weight: 800;
-      line-height: 1.1; margin-bottom: 24px;
+      font-size: clamp(2.6rem, 5vw, 4rem); font-weight: 800;
+      line-height: 1.08; margin-bottom: 24px;
       animation: fadeUp .8s ease .1s both;
     }
-    .hero-title .line2 { display: block; }
+    .hero-title .gradient-text {
+      background: linear-gradient(135deg, var(--accent) 0%, #7fffd4 50%, var(--accent) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s linear infinite;
+    }
     .hero-sub {
       font-size: 1.15rem; color: var(--muted); margin-bottom: 36px;
       max-width: 500px; animation: fadeUp .8s ease .2s both;
@@ -167,7 +228,7 @@
       animation: fadeUp .8s ease .3s both;
     }
     .hero-trust {
-      margin-top: 40px; display: flex; align-items: center; gap: 16px;
+      margin-top: 44px; display: flex; align-items: center; gap: 16px;
       animation: fadeUp .8s ease .4s both;
     }
     .trust-avatars { display: flex; }
@@ -180,22 +241,15 @@
     .trust-text { font-size: .88rem; color: var(--muted); }
     .trust-text strong { color: var(--text); }
 
-    /* ── Chat mockup ── */
-    .hero-right { animation: fadeUp .8s ease .2s both; }
-    .chat-phone {
-      position: relative; max-width: 320px; margin: 0 auto;
-      animation: float 6s ease-in-out infinite;
-    }
+    /* ══ Chat mockup ══ */
+    .hero-right { animation: fadeUp .8s ease .18s both; }
+    .chat-phone { position: relative; max-width: 320px; margin: 0 auto; animation: float 6s ease-in-out infinite; }
     .phone-frame {
       background: #111; border-radius: 36px;
-      border: 2px solid rgba(255,255,255,.1);
-      overflow: hidden;
-      box-shadow: 0 40px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.05), 0 0 60px rgba(37,211,102,.15);
+      border: 2px solid rgba(255,255,255,.1); overflow: hidden;
+      box-shadow: 0 48px 96px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.05), 0 0 72px rgba(37,211,102,.18);
     }
-    .phone-status {
-      background: #128C7E; padding: 10px 16px;
-      display: flex; align-items: center; gap: 10px;
-    }
+    .phone-status { background: #128C7E; padding: 10px 16px; display: flex; align-items: center; gap: 10px; }
     .phone-back { color: rgba(255,255,255,.7); font-size: .85rem; }
     .phone-avatar {
       width: 36px; height: 36px; border-radius: 50%;
@@ -208,8 +262,7 @@
     .phone-icons { display: flex; gap: 16px; color: rgba(255,255,255,.8); font-size: .9rem; }
     .chat-body {
       background: #0d1f1a url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2325d366' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-      padding: 16px; min-height: 360px; display: flex; flex-direction: column; gap: 8px;
-      overflow: hidden;
+      padding: 16px; min-height: 360px; display: flex; flex-direction: column; gap: 8px; overflow: hidden;
     }
     .chat-date {
       text-align: center; font-size: .7rem; color: rgba(255,255,255,.4);
@@ -232,8 +285,7 @@
     }
     .msg-meta {
       display: flex; align-items: center; justify-content: flex-end;
-      gap: 4px; margin-top: 2px;
-      font-size: .65rem; color: rgba(255,255,255,.5);
+      gap: 4px; margin-top: 2px; font-size: .65rem; color: rgba(255,255,255,.5);
     }
     .checks { color: #53bdeb; font-size: .75rem; animation: check-appear .3s ease both; }
     .msg-arabic { font-size: .88rem; direction: rtl; text-align: right; }
@@ -242,10 +294,7 @@
       background: rgba(255,255,255,.08); padding: 10px 14px; border-radius: 12px 12px 12px 2px;
       align-self: flex-start; width: fit-content;
     }
-    .dot {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--muted);
-      animation: typing-dot 1.4s ease-in-out infinite;
-    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: typing-dot 1.4s ease-in-out infinite; }
     .dot:nth-child(2) { animation-delay: .2s; }
     .dot:nth-child(3) { animation-delay: .4s; }
     .phone-input {
@@ -278,45 +327,52 @@
     }
     .rt-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse-glow 2s ease-in-out infinite; }
 
-    /* ── Marquee ── */
+    /* ══ Marquee ══ */
     .marquee-section { padding: 40px 0; border-top: 1px solid rgba(37,211,102,.08); border-bottom: 1px solid rgba(37,211,102,.08); overflow: hidden; }
-    .marquee-label { text-align: center; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+    .marquee-label { text-align: center; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
     .marquee-track { display: flex; gap: 0; }
     .marquee-inner {
       display: flex; gap: 0;
-      animation: marquee 24s linear infinite;
+      animation: marquee 26s linear infinite;
       white-space: nowrap; flex-shrink: 0;
     }
     .marquee-item {
       display: inline-flex; align-items: center; gap: 10px;
       padding: 10px 36px; font-size: 1rem; font-weight: 500; color: var(--muted);
-      border-right: 1px solid rgba(255,255,255,.08); flex-shrink: 0;
+      border-right: 1px solid rgba(255,255,255,.07); flex-shrink: 0;
+      transition: color .2s;
     }
+    .marquee-item:hover { color: var(--text); }
     .marquee-item span.emoji { font-size: 1.3rem; }
     .marquee-track:hover .marquee-inner { animation-play-state: paused; }
 
-    /* ── Stats ── */
+    /* ══ Stats ══ */
     .stats-section { padding: 80px 0; }
-    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; border: 1px solid rgba(37,211,102,.12); border-radius: 20px; overflow: hidden; }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 2px;
+      border: 1px solid rgba(37,211,102,.12); border-radius: 20px; overflow: hidden;
+    }
     .stat-card {
-      padding: 40px 32px; background: var(--glass-bg);
+      padding: 44px 32px; background: var(--glass-bg);
       border-right: 1px solid rgba(37,211,102,.08);
       text-align: center; position: relative; overflow: hidden;
+      transition: background .3s;
     }
     .stat-card::before {
       content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
       width: 60%; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent);
     }
+    .stat-card:hover { background: rgba(37,211,102,.04); }
     .stat-card:last-child { border-right: none; }
     .stat-number {
-      font-family: 'Syne', sans-serif; font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-family: 'Syne', sans-serif; font-size: clamp(2.4rem, 4vw, 3.4rem);
       font-weight: 800; color: var(--accent); display: block; line-height: 1;
       margin-bottom: 8px;
     }
-    .stat-label { font-size: .9rem; color: var(--muted); }
+    .stat-label { font-size: .88rem; color: var(--muted); line-height: 1.4; }
 
-    /* ── Features ── */
-    .features-section { padding: 100px 0; background: linear-gradient(to bottom, var(--bg-hero), var(--bg-dark)); }
+    /* ══ Features ══ */
+    .features-section { padding: 110px 0; background: linear-gradient(to bottom, var(--bg-hero), var(--bg-dark)); }
     .features-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
     .feature-card {
       padding: 36px 32px; border-radius: var(--radius);
@@ -329,15 +385,21 @@
       background: radial-gradient(circle at 20% 20%, rgba(37,211,102,.06), transparent 60%);
       transition: var(--transition);
     }
-    .feature-card:hover { transform: translateY(-6px); border-color: rgba(37,211,102,.4); box-shadow: 0 20px 60px rgba(0,0,0,.3), 0 0 30px rgba(37,211,102,.08); }
+    .feature-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(37,211,102,.3), transparent);
+      transform: scaleX(0); transition: transform .4s ease;
+    }
+    .feature-card:hover { transform: translateY(-8px); border-color: rgba(37,211,102,.4); box-shadow: 0 24px 60px rgba(0,0,0,.3), 0 0 30px rgba(37,211,102,.08); }
     .feature-card:hover::before { background: radial-gradient(circle at 20% 20%, rgba(37,211,102,.12), transparent 60%); }
+    .feature-card:hover::after { transform: scaleX(1); }
     .feature-icon {
       width: 56px; height: 56px; border-radius: 16px;
       background: rgba(37,211,102,.12); border: 1px solid rgba(37,211,102,.2);
       display: grid; place-items: center; font-size: 1.5rem; margin-bottom: 24px;
       transition: var(--transition);
     }
-    .feature-card:hover .feature-icon { background: rgba(37,211,102,.2); transform: scale(1.1); }
+    .feature-card:hover .feature-icon { background: rgba(37,211,102,.2); transform: scale(1.12) rotate(-3deg); }
     .feature-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
     .feature-desc { font-size: .92rem; color: var(--muted); line-height: 1.65; }
     .feature-outcome {
@@ -346,8 +408,8 @@
       font-size: .82rem; color: var(--accent); font-weight: 500;
     }
 
-    /* ── How it works ── */
-    .hiw-section { padding: 100px 0; }
+    /* ══ How it works ══ */
+    .hiw-section { padding: 110px 0; }
     .hiw-steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 48px; position: relative; }
     .hiw-steps::before {
       content: ''; position: absolute; top: 44px; left: 15%; right: 15%; height: 2px;
@@ -364,7 +426,7 @@
       box-shadow: 0 0 32px rgba(37,211,102,.2);
       transition: var(--transition);
     }
-    .hiw-step:hover .step-num { box-shadow: 0 0 48px rgba(37,211,102,.5); border-color: var(--accent); }
+    .hiw-step:hover .step-num { box-shadow: 0 0 54px rgba(37,211,102,.55); border-color: var(--accent); transform: scale(1.08); }
     .step-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
     .step-desc { font-size: .9rem; color: var(--muted); }
     .step-time {
@@ -372,21 +434,21 @@
       background: rgba(37,211,102,.08); color: var(--accent); font-size: .78rem; font-weight: 600;
     }
 
-    /* ── Pricing ── */
-    .pricing-section { padding: 100px 0; background: linear-gradient(to bottom, var(--bg-dark), var(--bg-hero)); }
+    /* ══ Pricing ══ */
+    .pricing-section { padding: 110px 0; background: linear-gradient(to bottom, var(--bg-dark), var(--bg-hero)); }
     .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; align-items: start; }
     .pricing-card {
       border-radius: 24px; padding: 44px 36px;
       background: var(--glass-bg); border: 1px solid rgba(255,255,255,.08);
       position: relative; transition: var(--transition);
     }
-    .pricing-card:hover { transform: translateY(-4px); }
+    .pricing-card:hover { transform: translateY(-6px); }
     .pricing-card.featured {
       background: linear-gradient(145deg, rgba(37,211,102,.12), rgba(10,79,60,.4));
-      border-color: var(--accent); box-shadow: 0 0 60px rgba(37,211,102,.2);
+      border-color: var(--accent); box-shadow: 0 0 70px rgba(37,211,102,.22);
       transform: translateY(-8px);
     }
-    .pricing-card.featured:hover { transform: translateY(-14px); }
+    .pricing-card.featured:hover { transform: translateY(-16px); }
     .popular-badge {
       position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
       background: var(--accent); color: #071f18; font-size: .75rem; font-weight: 700;
@@ -394,7 +456,7 @@
       box-shadow: 0 4px 16px rgba(37,211,102,.4);
     }
     .pricing-plan { font-size: .85rem; font-weight: 600; color: var(--muted); margin-bottom: 8px; letter-spacing: .08em; text-transform: uppercase; }
-    .pricing-price { font-family: 'Syne', sans-serif; font-size: 3.2rem; font-weight: 800; line-height: 1; }
+    .pricing-price { font-family: 'Syne', sans-serif; font-size: 3.4rem; font-weight: 800; line-height: 1; }
     .pricing-price sup { font-size: 1.2rem; vertical-align: top; margin-top: .6rem; display: inline-block; }
     .pricing-price .period { font-size: .95rem; color: var(--muted); font-weight: 400; font-family: 'DM Sans', sans-serif; }
     .pricing-desc { font-size: .88rem; color: var(--muted); margin-top: 10px; margin-bottom: 28px; }
@@ -406,28 +468,29 @@
     .pricing-btn { width: 100%; text-align: center; justify-content: center; }
     .pricing-note { margin-top: 14px; text-align: center; font-size: .78rem; color: var(--muted); }
 
-    /* ── Testimonials ── */
-    .testimonials-section { padding: 100px 0; }
+    /* ══ Testimonials ══ */
+    .testimonials-section { padding: 110px 0; }
     .testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
     .testimonial-card {
       padding: 32px; border-radius: 20px;
       background: var(--glass-bg); border: 1px solid var(--glass-border);
-      transition: var(--transition);
+      transition: var(--transition); position: relative;
     }
-    .testimonial-card:hover { transform: translateY(-4px); border-color: rgba(37,211,102,.3); }
+    .testimonial-card::before {
+      content: '"'; position: absolute; top: 20px; right: 24px;
+      font-size: 5rem; font-family: 'Syne', sans-serif; font-weight: 800;
+      color: rgba(37,211,102,.08); line-height: 1; pointer-events: none;
+    }
+    .testimonial-card:hover { transform: translateY(-6px); border-color: rgba(37,211,102,.3); box-shadow: 0 20px 50px rgba(0,0,0,.2); }
     .stars { color: #fbbf24; font-size: 1rem; margin-bottom: 16px; letter-spacing: 2px; }
-    .testimonial-text { font-size: .95rem; color: rgba(255,255,255,.85); line-height: 1.7; margin-bottom: 24px; font-style: italic; }
+    .testimonial-text { font-size: .95rem; color: rgba(255,255,255,.85); line-height: 1.72; margin-bottom: 24px; font-style: italic; position: relative; z-index: 1; }
     .testimonial-author { display: flex; align-items: center; gap: 12px; }
-    .author-avatar {
-      width: 44px; height: 44px; border-radius: 50%;
-      display: grid; place-items: center; font-size: .9rem; font-weight: 700;
-      flex-shrink: 0; color: #071f18;
-    }
+    .author-avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: .9rem; font-weight: 700; flex-shrink: 0; color: #071f18; }
     .author-name { font-weight: 600; font-size: .9rem; }
     .author-biz { font-size: .78rem; color: var(--muted); }
 
-    /* ── FAQ ── */
-    .faq-section { padding: 100px 0; background: var(--bg-dark); }
+    /* ══ FAQ ══ */
+    .faq-section { padding: 110px 0; background: var(--bg-dark); }
     .faq-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 2px; }
     .faq-item { border-radius: 14px; overflow: hidden; }
     .faq-q {
@@ -442,24 +505,29 @@
     .faq-q.open .faq-icon { transform: rotate(45deg); background: var(--accent); color: #071f18; }
     .faq-a {
       max-height: 0; overflow: hidden; transition: max-height .4s ease;
-      background: rgba(10,79,60,.12); border: 1px solid rgba(37,211,102,.12);
+      background: rgba(10,79,60,.1); border: 1px solid rgba(37,211,102,.12);
       border-top: none; border-radius: 0 0 14px 14px;
     }
     .faq-a.open { max-height: 300px; }
-    .faq-a-inner { padding: 20px 28px; color: var(--muted); font-size: .92rem; line-height: 1.7; }
+    .faq-a-inner { padding: 20px 28px; color: var(--muted); font-size: .92rem; line-height: 1.72; }
 
-    /* ── CTA Banner ── */
+    /* ══ CTA Banner ══ */
     .cta-section {
-      padding: 100px 0; position: relative; overflow: hidden;
+      padding: 110px 0; position: relative; overflow: hidden;
       background: linear-gradient(135deg, var(--primary), #072e21);
     }
     .cta-section::before {
       content: ''; position: absolute; inset: 0;
-      background: radial-gradient(ellipse at center, rgba(37,211,102,.15), transparent 70%);
+      background: radial-gradient(ellipse at center, rgba(37,211,102,.16), transparent 70%);
+    }
+    .cta-section::after {
+      content: ''; position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(37,211,102,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(37,211,102,.025) 1px, transparent 1px);
+      background-size: 48px 48px;
     }
     .cta-inner { position: relative; z-index: 1; text-align: center; }
-    .cta-title { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; margin-bottom: 20px; }
-    .cta-sub { font-size: 1.1rem; color: rgba(255,255,255,.7); max-width: 540px; margin: 0 auto 36px; }
+    .cta-title { font-size: clamp(2.1rem, 4vw, 3.4rem); font-weight: 800; margin-bottom: 20px; }
+    .cta-sub { font-size: 1.1rem; color: rgba(255,255,255,.72); max-width: 540px; margin: 0 auto 36px; }
     .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
     .urgency {
       margin-top: 24px; display: inline-flex; align-items: center; gap: 8px;
@@ -468,7 +536,7 @@
     }
     .urgency-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; animation: pulse-glow 1.5s ease-in-out infinite; }
 
-    /* ── Footer ── */
+    /* ══ Footer ══ */
     footer {
       background: #030f0b; padding: 60px 0 32px;
       border-top: 1px solid rgba(37,211,102,.08);
@@ -482,22 +550,22 @@
       background: var(--glass-bg); border: 1px solid var(--glass-border);
       display: grid; place-items: center; font-size: 1rem; transition: var(--transition);
     }
-    .social-btn:hover { background: rgba(37,211,102,.12); border-color: var(--accent); }
+    .social-btn:hover { background: rgba(37,211,102,.12); border-color: var(--accent); transform: translateY(-2px); }
     .footer-col h4 { font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text); margin-bottom: 20px; }
     .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
     .footer-col ul li a { font-size: .88rem; color: var(--muted); transition: color .2s; }
     .footer-col ul li a:hover { color: var(--accent); }
-    .footer-bottom { border-top: 1px solid rgba(255,255,255,.06); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.06); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
     .footer-bottom p { font-size: .82rem; color: var(--muted); }
     .footer-lang { display: flex; gap: 8px; }
     .lang-btn {
       padding: 5px 12px; border-radius: 6px; font-size: .78rem; font-weight: 600;
       cursor: pointer; border: 1px solid var(--glass-border); background: var(--glass-bg);
-      color: var(--muted); transition: var(--transition);
+      color: var(--muted); transition: var(--transition); font-family: 'DM Sans', sans-serif;
     }
     .lang-btn.active, .lang-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* ── Mobile ── */
+    /* ══ Mobile ══ */
     @media (max-width: 1024px) {
       .features-grid { grid-template-columns: repeat(2,1fr); }
       .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
@@ -518,15 +586,31 @@
       .footer-grid { grid-template-columns: 1fr 1fr; }
       .hero-actions { flex-direction: column; }
       .hero-actions .btn { width: 100%; justify-content: center; }
+      .social-proof-popup { left: 12px; max-width: calc(100vw - 24px); }
     }
     @media (max-width: 480px) {
       .stats-grid { grid-template-columns: 1fr 1fr; }
       .footer-grid { grid-template-columns: 1fr; }
-      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+      .footer-bottom { flex-direction: column; text-align: center; }
     }
   </style>
 </head>
 <body>
+
+  <!-- Scroll progress -->
+  <div id="scroll-progress"></div>
+
+  <!-- Social proof popup -->
+  <div class="social-proof-popup" id="spPopup">
+    <div class="sp-icon">🛍️</div>
+    <div>
+      <div class="sp-text"><strong>Al-Nour Clinic</strong> just got 3 new bookings via Focobot</div>
+      <div class="sp-time">2 minutes ago · Kuwait</div>
+    </div>
+  </div>
+
+  <!-- WhatsApp FAB -->
+  <a href="https://wa.me/96512345678?text=Hi%2C%20I%27d%20like%20to%20start%20my%20free%20Focobot%20trial" class="whatsapp-fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
 
   <!-- ══════════ NAVBAR ══════════ -->
   <nav>
@@ -549,35 +633,42 @@
             <span>→</span>
           </a>
         </div>
-        <div class="hamburger" onclick="toggleMenu(this)" aria-label="Menu">
+        <button class="hamburger" id="hamburger" aria-label="Menu">
           <span></span><span></span><span></span>
-        </div>
+        </button>
       </div>
     </div>
   </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#features" onclick="closeMobile()">Features</a>
+    <a href="#how-it-works" onclick="closeMobile()">How it Works</a>
+    <a href="#pricing" onclick="closeMobile()">Pricing</a>
+    <a href="#faq" onclick="closeMobile()">FAQ</a>
+    <a href="#cta" class="btn btn-primary" style="margin-top:8px;justify-content:center;" onclick="closeMobile()">Start Free Trial →</a>
+  </div>
 
   <!-- ══════════ HERO ══════════ -->
   <section class="hero">
     <div class="particles-bg" id="particles"></div>
     <div class="hero-grid"></div>
-
-    <!-- Glow blobs -->
-    <div class="hero-glow" style="width:600px;height:600px;top:-200px;left:-200px;background:radial-gradient(circle,rgba(37,211,102,.08),transparent 65%);"></div>
-    <div class="hero-glow" style="width:400px;height:400px;bottom:-100px;right:-100px;background:radial-gradient(circle,rgba(10,79,60,.3),transparent 65%);animation-delay:2s;"></div>
+    <div class="hero-glow" style="width:700px;height:700px;top:-250px;left:-250px;background:radial-gradient(circle,rgba(37,211,102,.07),transparent 65%);"></div>
+    <div class="hero-glow" style="width:500px;height:500px;bottom:-150px;right:-150px;background:radial-gradient(circle,rgba(10,79,60,.28),transparent 65%);animation-delay:2s;"></div>
 
     <div class="container">
       <div class="hero-inner">
         <!-- Left -->
         <div class="hero-left">
           <div class="hero-eyebrow">
-            <span class="badge">🇰🇼 Built for Kuwait Businesses</span>
+            <span class="badge">🇰🇼 Kuwait's #1 WhatsApp Automation</span>
           </div>
           <h1 class="hero-title">
-            Every Missed WhatsApp<br/>
-            <span class="line2 accent">Is Revenue Walking Away</span>
+            Every Missed Message<br/>
+            <span class="gradient-text">Is Revenue Lost Forever</span>
           </h1>
           <p class="hero-sub">
-            Focobot replies to every customer in <strong>2 seconds</strong>, 24/7 — in Arabic and English. Never lose a sale to an unanswered message again.
+            Focobot replies to every customer in <strong>2 seconds</strong>, 24/7 — in Arabic and English. Never lose another sale to an unanswered WhatsApp again.
           </p>
           <div class="hero-actions">
             <a href="#cta" class="btn btn-primary">
@@ -601,7 +692,6 @@
           <div class="chat-phone">
             <span class="chat-badge">⚡ 2s avg response</span>
             <div class="phone-frame">
-              <!-- Status bar -->
               <div class="phone-status">
                 <span class="phone-back">‹</span>
                 <div class="phone-avatar">F</div>
@@ -613,19 +703,17 @@
                   <span>📞</span><span>⋮</span>
                 </div>
               </div>
-              <!-- Messages -->
               <div class="chat-body" id="chatBody">
                 <div class="chat-date">Today</div>
-                <div class="msg msg-in">مرحبا، هل أنتم مفتوحين اليوم؟ 🕐 <span class="msg-arabic"></span><div class="msg-meta">9:14 AM</div></div>
-                <div class="msg msg-out">أهلاً! نعم، نحن مفتوحون من 9 صباحاً حتى 11 مساءً. كيف أقدر أساعدك؟ 😊<div class="msg-meta">9:14 AM <span class="checks">✓✓</span></div></div>
-                <div class="msg msg-in">I'd like to book an appointment for Saturday<div class="msg-meta">9:15 AM</div></div>
-                <div class="msg msg-out">Great! We have slots available at 10:00 AM, 2:00 PM, and 4:30 PM on Saturday. Which works best for you?<div class="msg-meta">9:15 AM <span class="checks">✓✓</span></div></div>
+                <div class="msg msg-in msg-arabic">مرحبا، هل أنتم مفتوحين اليوم؟ 🕐<div class="msg-meta">9:14 AM</div></div>
+                <div class="msg msg-out">أهلاً! نعم، نحن مفتوحون من 9ص–11م. كيف أقدر أساعدك؟ 😊<div class="msg-meta">9:14 AM <span class="checks">✓✓</span></div></div>
+                <div class="msg msg-in">I'd like to book for Saturday<div class="msg-meta">9:15 AM</div></div>
+                <div class="msg msg-out">Great! Available slots: 10:00 AM, 2:00 PM, 4:30 PM. Which works?<div class="msg-meta">9:15 AM <span class="checks">✓✓</span></div></div>
                 <div class="msg msg-in">4:30 PM please 🙏<div class="msg-meta">9:16 AM</div></div>
                 <div class="typing-indicator" id="typing">
                   <div class="dot"></div><div class="dot"></div><div class="dot"></div>
                 </div>
               </div>
-              <!-- Input -->
               <div class="phone-input">
                 <input class="input-field" placeholder="Type a message…" readonly />
                 <button class="send-btn">➤</button>
@@ -681,7 +769,7 @@
     <div class="container">
       <div class="stats-grid">
         <div class="stat-card reveal">
-          <span class="stat-number" data-target="500">0</span>
+          <span class="stat-number" data-target="500" data-suffix="+">0</span>
           <div class="stat-label">Messages automated daily per business</div>
         </div>
         <div class="stat-card reveal">
@@ -705,7 +793,7 @@
     <div class="container">
       <div class="section-label"><span class="badge">What Focobot Does</span></div>
       <h2 class="section-title">Turn WhatsApp Into Your <span class="accent">Best Salesperson</span></h2>
-      <p class="section-sub">Every feature is designed to convert conversations into customers — automatically, around the clock.</p>
+      <p class="section-sub">Every feature is built to convert conversations into customers — automatically, around the clock.</p>
       <div class="features-grid">
         <div class="feature-card reveal">
           <div class="feature-icon">🤖</div>
@@ -757,7 +845,7 @@
         <div class="hiw-step reveal">
           <div class="step-num">1</div>
           <h3 class="step-title">Tell Us About Your Business</h3>
-          <p class="step-desc">Fill in a short form about your services, working hours, pricing, and FAQs. Takes 15 minutes — we'll guide you through every field.</p>
+          <p class="step-desc">Fill in a short form about your services, working hours, pricing, and FAQs. Takes 15 minutes — we guide you through every field.</p>
           <span class="step-time">⏱ 15 minutes</span>
         </div>
         <div class="hiw-step reveal" style="transition-delay:.12s">
@@ -769,8 +857,52 @@
         <div class="hiw-step reveal" style="transition-delay:.24s">
           <div class="step-num">3</div>
           <h3 class="step-title">Go Live &amp; Grow Revenue</h3>
-          <p class="step-desc">Connect it to your WhatsApp Business number. From that moment on, every customer message gets an instant, intelligent reply — even at 3 AM.</p>
+          <p class="step-desc">Connect it to your WhatsApp Business number. From that moment, every customer message gets an instant, intelligent reply — even at 3 AM.</p>
           <span class="step-time">⏱ Instant go-live</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ TESTIMONIALS ══════════ -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="container">
+      <div class="section-label"><span class="badge">Real Kuwait Businesses</span></div>
+      <h2 class="section-title">What Our Customers <span class="accent">Say</span></h2>
+      <p class="section-sub">From salons in Salmiya to clinics in Hawalli — hear from businesses just like yours.</p>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Before Focobot, I was losing bookings every night because I couldn't reply after 9 PM. Now the bot handles everything. My salon is fully booked three weeks ahead — something that never happened before."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:#25D366">فا</div>
+            <div>
+              <div class="author-name">Fatima Al-Rashidi</div>
+              <div class="author-biz">Lumière Beauty Salon, Salmiya</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal" style="transition-delay:.1s">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Our clinic used to miss 20–30 appointment requests per week. With Focobot, we now capture every single one. The Arabic replies are natural and professional — patients love it."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:#128C7E">دك</div>
+            <div>
+              <div class="author-name">Dr. Khalid Al-Mutairi</div>
+              <div class="author-biz">Al-Nour Medical Center, Hawalli</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal" style="transition-delay:.2s">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"I run three restaurant branches and managing WhatsApp was a nightmare. Focobot handles orders, delivery questions, and reservation requests across all three. It paid for itself in the first week."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:#0a4f3c">مع</div>
+            <div>
+              <div class="author-name">Mohammad Al-Ajmi</div>
+              <div class="author-biz">Bayt Al-Shawerma, 3 Locations</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -842,50 +974,6 @@
     </div>
   </section>
 
-  <!-- ══════════ TESTIMONIALS ══════════ -->
-  <section class="testimonials-section" id="testimonials">
-    <div class="container">
-      <div class="section-label"><span class="badge">Real Kuwait Businesses</span></div>
-      <h2 class="section-title">What Our Customers <span class="accent">Say</span></h2>
-      <p class="section-sub">From salons in Salmiya to clinics in Hawalli — hear from businesses just like yours.</p>
-      <div class="testimonials-grid">
-        <div class="testimonial-card reveal">
-          <div class="stars">★★★★★</div>
-          <p class="testimonial-text">"Before Focobot, I was losing bookings every night because I couldn't reply after 9 PM. Now the bot handles everything. My salon is fully booked three weeks ahead — something that never happened before."</p>
-          <div class="testimonial-author">
-            <div class="author-avatar" style="background:#25D366">فا</div>
-            <div>
-              <div class="author-name">Fatima Al-Rashidi</div>
-              <div class="author-biz">Lumière Beauty Salon, Salmiya</div>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial-card reveal" style="transition-delay:.1s">
-          <div class="stars">★★★★★</div>
-          <p class="testimonial-text">"Our clinic used to miss 20–30 appointment requests per week. With Focobot, we now capture every single one. The Arabic replies are natural and professional — patients love it."</p>
-          <div class="testimonial-author">
-            <div class="author-avatar" style="background:#128C7E">دك</div>
-            <div>
-              <div class="author-name">Dr. Khalid Al-Mutairi</div>
-              <div class="author-biz">Al-Nour Medical Center, Hawalli</div>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial-card reveal" style="transition-delay:.2s">
-          <div class="stars">★★★★★</div>
-          <p class="testimonial-text">"I run three restaurant branches and managing WhatsApp was a nightmare. Focobot handles orders, delivery questions, and reservation requests across all three. It paid for itself in the first week."</p>
-          <div class="testimonial-author">
-            <div class="author-avatar" style="background:#0a4f3c">مع</div>
-            <div>
-              <div class="author-name">Mohammad Al-Ajmi</div>
-              <div class="author-biz">Bayt Al-Shawerma, 3 Locations</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ══════════ FAQ ══════════ -->
   <section class="faq-section" id="faq">
     <div class="container">
@@ -940,11 +1028,11 @@
         </div>
         <div class="faq-item">
           <div class="faq-q" onclick="toggleFaq(this)">
-            <span>Do I need a special WhatsApp number or account?</span>
+            <span>Do I need a special WhatsApp number?</span>
             <span class="faq-icon">+</span>
           </div>
           <div class="faq-a">
-            <div class="faq-a-inner">You need a WhatsApp Business account — which is free and takes about 10 minutes to set up if you don't have one. Focobot connects to your existing business number, so your customers message the same number they already know. We guide you through the connection process step by step.</div>
+            <div class="faq-a-inner">You need a WhatsApp Business account — which is free and takes about 10 minutes to set up if you don't have one. Focobot connects to your existing business number, so your customers message the same number they already know. We guide you through every step.</div>
           </div>
         </div>
       </div>
@@ -955,7 +1043,9 @@
   <section class="cta-section" id="cta">
     <div class="container">
       <div class="cta-inner">
-        <div class="section-label"><span class="badge" style="border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.8);">Limited Kuwait Launch Spots</span></div>
+        <div class="section-label">
+          <span class="badge" style="border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.85);">Limited Kuwait Launch Spots</span>
+        </div>
         <h2 class="cta-title">Stop Leaving Money on <span class="accent">WhatsApp</span></h2>
         <p class="cta-sub">Start your 14-day free trial today. No credit card. No contract. Your bot could be live by tomorrow morning.</p>
         <div class="cta-actions">
@@ -1024,38 +1114,49 @@
       <div class="footer-bottom">
         <p>© 2026 Focobot. All rights reserved. Made with ❤️ in Kuwait 🇰🇼</p>
         <div class="footer-lang">
-          <button class="lang-btn active" onclick="setLang('en')">EN</button>
-          <button class="lang-btn" onclick="setLang('ar')">عربي</button>
+          <button class="lang-btn active" onclick="setLang(this,'en')">EN</button>
+          <button class="lang-btn" onclick="setLang(this,'ar')">عربي</button>
         </div>
       </div>
     </div>
   </footer>
 
   <script>
+    // ── Scroll progress ──
+    (function(){
+      const bar = document.getElementById('scroll-progress');
+      window.addEventListener('scroll', () => {
+        const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+        bar.style.width = Math.min(pct, 100) + '%';
+      }, { passive: true });
+    })();
+
     // ── Particles ──
     (function(){
       const container = document.getElementById('particles');
-      const count = 20;
-      for (let i = 0; i < count; i++) {
+      for (let i = 0; i < 22; i++) {
         const p = document.createElement('div');
         p.className = 'particle';
         const size = Math.random() * 160 + 40;
-        const x = Math.random() * 100;
-        const y = Math.random() * 100;
-        const dur = (Math.random() * 10 + 6) + 's';
-        const delay = (Math.random() * 6) + 's';
-        const tx1 = (Math.random() * 60 - 30) + 'px';
-        const ty1 = (Math.random() * 60 - 30) + 'px';
-        const tx2 = (Math.random() * 60 - 30) + 'px';
-        const ty2 = (Math.random() * 60 - 30) + 'px';
-        p.style.cssText = `width:${size}px;height:${size}px;left:${x}%;top:${y}%;opacity:${Math.random()*.4+.1};--dur:${dur};--delay:${delay};--tx1:${tx1};--ty1:${ty1};--tx2:${tx2};--ty2:${ty2};filter:blur(${size/3}px);`;
+        p.style.cssText = [
+          `width:${size}px`,`height:${size}px`,
+          `left:${Math.random()*100}%`,`top:${Math.random()*100}%`,
+          `opacity:${(Math.random()*.35+.1).toFixed(2)}`,
+          `--dur:${(Math.random()*10+6).toFixed(1)}s`,
+          `--delay:${(Math.random()*6).toFixed(1)}s`,
+          `--tx1:${(Math.random()*70-35).toFixed(0)}px`,
+          `--ty1:${(Math.random()*70-35).toFixed(0)}px`,
+          `--tx2:${(Math.random()*70-35).toFixed(0)}px`,
+          `--ty2:${(Math.random()*70-35).toFixed(0)}px`,
+          `filter:blur(${(size/3).toFixed(0)}px)`
+        ].join(';');
         container.appendChild(p);
       }
     })();
 
     // ── Scroll reveal ──
-    const revealObs = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
     document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 
@@ -1063,85 +1164,100 @@
     function animateCount(el) {
       const target = parseInt(el.dataset.target, 10);
       const suffix = el.dataset.suffix || '+';
-      const duration = 1500;
+      const duration = 1600;
       const start = performance.now();
-      function step(now) {
-        const elapsed = now - start;
-        const progress = Math.min(elapsed / duration, 1);
-        const ease = 1 - Math.pow(1 - progress, 3);
-        const val = Math.round(ease * target);
-        el.textContent = val + (progress === 1 ? suffix : '');
-        if (progress < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
+      (function step(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(ease * target) + (p === 1 ? suffix : '');
+        if (p < 1) requestAnimationFrame(step);
+      })(start);
     }
-    const statObs = new IntersectionObserver((entries) => {
+    const statObs = new IntersectionObserver(entries => {
       entries.forEach(e => {
-        if (e.isIntersecting) {
-          animateCount(e.target.querySelector('.stat-number'));
-          statObs.unobserve(e.target);
-        }
+        if (e.isIntersecting) { animateCount(e.target.querySelector('.stat-number')); statObs.unobserve(e.target); }
       });
     }, { threshold: 0.5 });
     document.querySelectorAll('.stat-card').forEach(el => statObs.observe(el));
 
     // ── FAQ accordion ──
     function toggleFaq(btn) {
-      const answer = btn.nextElementSibling;
-      const isOpen = btn.classList.contains('open');
-      document.querySelectorAll('.faq-q.open').forEach(q => {
-        q.classList.remove('open');
-        q.nextElementSibling.classList.remove('open');
-      });
-      if (!isOpen) {
-        btn.classList.add('open');
-        answer.classList.add('open');
-      }
+      const ans = btn.nextElementSibling;
+      const wasOpen = btn.classList.contains('open');
+      document.querySelectorAll('.faq-q.open').forEach(q => { q.classList.remove('open'); q.nextElementSibling.classList.remove('open'); });
+      if (!wasOpen) { btn.classList.add('open'); ans.classList.add('open'); }
     }
 
-    // ── Hamburger ──
-    function toggleMenu(el) {
-      el.classList.toggle('active');
+    // ── Hamburger / mobile menu ──
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+    });
+    function closeMobile() {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('open');
     }
 
-    // ── Language toggle (stub) ──
-    function setLang(lang) {
+    // ── Language toggle ──
+    function setLang(btn, lang) {
       document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-      event.target.classList.add('active');
+      btn.classList.add('active');
     }
 
     // ── Chat typing animation ──
     (function(){
       const body = document.getElementById('chatBody');
       const typing = document.getElementById('typing');
-      let step = 0;
-      const finalMsg = { text: '✅ Your appointment is confirmed for Saturday at 4:30 PM. We\'ll send a reminder the day before. See you then! 😊', out: true };
-      setTimeout(function showReply() {
-        if (step === 0) {
-          body.appendChild(typing);
-          step = 1;
-          setTimeout(showReply, 2200);
-        } else {
+      setTimeout(function() {
+        body.appendChild(typing);
+        setTimeout(function() {
           typing.remove();
           const msg = document.createElement('div');
           msg.className = 'msg msg-out';
-          msg.innerHTML = finalMsg.text + '<div class="msg-meta">9:16 AM <span class="checks">✓✓</span></div>';
+          msg.innerHTML = '✅ Confirmed! Saturday at 4:30 PM. Reminder sent the day before. See you then! 😊<div class="msg-meta">9:16 AM <span class="checks">✓✓</span></div>';
           body.appendChild(msg);
           body.scrollTop = body.scrollHeight;
-        }
+        }, 2200);
       }, 2800);
     })();
 
-    // ── Smooth nav active state ──
+    // ── Nav active state on scroll ──
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-links a');
     window.addEventListener('scroll', () => {
       let current = '';
       sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
       navLinks.forEach(a => {
-        a.style.color = a.getAttribute('href') === '#' + current ? 'var(--text)' : '';
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
       });
     }, { passive: true });
+
+    // ── Social proof notifications ──
+    const proofData = [
+      { icon: '💇', text: '<strong>Lumière Salon</strong> just got 5 new bookings via Focobot', time: 'Just now · Kuwait City' },
+      { icon: '🏥', text: '<strong>Al-Nour Clinic</strong> captured 3 missed appointments overnight', time: '4 minutes ago · Hawalli' },
+      { icon: '🍔', text: '<strong>Bayt Al-Shawerma</strong> confirmed 12 delivery orders automatically', time: '7 minutes ago · Salmiya' },
+      { icon: '🚗', text: '<strong>Gulf Auto Gallery</strong> booked 2 test drives while they slept', time: '11 minutes ago · Kuwait' },
+      { icon: '📚', text: '<strong>Al-Bayan Institute</strong> enrolled 4 new students via WhatsApp', time: '15 minutes ago · Rumaithiya' },
+    ];
+    let spIdx = 0;
+    const popup = document.getElementById('spPopup');
+    function showProof() {
+      const d = proofData[spIdx % proofData.length];
+      popup.querySelector('.sp-icon').textContent = d.icon;
+      popup.querySelector('.sp-text').innerHTML = d.text;
+      popup.querySelector('.sp-time').textContent = d.time;
+      popup.classList.remove('hide');
+      popup.classList.add('show');
+      setTimeout(() => {
+        popup.classList.remove('show');
+        popup.classList.add('hide');
+        setTimeout(() => { popup.classList.remove('hide'); spIdx++; }, 500);
+      }, 4000);
+    }
+    setTimeout(() => { showProof(); setInterval(showProof, 8000); }, 5000);
   </script>
 </body>
 </html>
