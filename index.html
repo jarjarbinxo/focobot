@@ -107,6 +107,9 @@
     @keyframes spin-slow  { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes gradient-shift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
     @keyframes border-dance { 0%,100% { opacity: .6; } 50% { opacity: 1; } }
+    @keyframes wa-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(37,211,102,.55), 0 8px 32px rgba(37,211,102,.35); } 60% { box-shadow: 0 0 0 14px rgba(37,211,102,0), 0 8px 32px rgba(37,211,102,.35); } }
+    @keyframes toast-in { from { opacity: 0; transform: translateY(16px) scale(.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes toast-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(-12px) scale(.95); } }
 
     .reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
     .reveal.visible { opacity: 1; transform: translateY(0); }
@@ -550,6 +553,35 @@
       font-size: .85rem; color: rgba(255,255,255,.8);
     }
     .urgency-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; animation: pulse-glow 1.5s ease-in-out infinite; }
+    /* ── Floating WhatsApp CTA ── */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+      display: flex; align-items: center; gap: 10px;
+      background: var(--accent); color: #071f18;
+      padding: 14px 22px 14px 18px; border-radius: 999px;
+      font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: .95rem;
+      text-decoration: none; white-space: nowrap;
+      animation: wa-pulse 2.4s ease-in-out infinite;
+      transition: transform .2s var(--ease), background .2s var(--ease);
+    }
+    .wa-float:hover { transform: scale(1.06); background: #2fe87a; }
+    .wa-float-icon { font-size: 1.3rem; }
+    @media (max-width: 480px) { .wa-float-label { display: none; } .wa-float { padding: 16px; } }
+    /* ── Social proof toasts ── */
+    .toast-stack { position: fixed; bottom: 100px; left: 24px; z-index: 9998; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+    .toast {
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(7,31,24,.92); border: 1px solid rgba(37,211,102,.25);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-radius: 14px; padding: 12px 16px;
+      font-family: 'DM Sans', sans-serif; font-size: .85rem; color: var(--text);
+      max-width: 290px; box-shadow: 0 8px 32px rgba(0,0,0,.35);
+      animation: toast-in .35s var(--ease) forwards;
+    }
+    .toast.exit { animation: toast-out .3s var(--ease) forwards; }
+    .toast-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .9rem; flex-shrink: 0; color: var(--accent); }
+    .toast-body { line-height: 1.4; }
+    .toast-body strong { color: var(--accent); }
 
     /* ══ Loss bar ══ */
     .loss-bar {
@@ -1166,6 +1198,15 @@
     </div>
   </footer>
 
+  <!-- ══════════ FLOATING WHATSAPP CTA ══════════ -->
+  <a href="https://wa.me/96512345678?text=Hi%2C%20I%27d%20like%20to%20start%20my%20Focobot%20free%20trial" class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <span class="wa-float-icon">💬</span>
+    <span class="wa-float-label">Start Free Trial</span>
+  </a>
+
+  <!-- ══════════ SOCIAL PROOF TOAST ══════════ -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
   <script>
     // ── Particles ──
     (function(){
@@ -1334,6 +1375,36 @@
         showFinal();
         setTimeout(cycle, 7200);
       }, 2800);
+    })();
+
+    // ── Social proof toasts ──
+    (function(){
+      const stack = document.getElementById('toastStack');
+      const proofs = [
+        { initials:'AK', name:'Ahmad K.', city:'Kuwait City', action:'just started a free trial' },
+        { initials:'فا', name:'Fatima A.', city:'Salmiya', action:'signed up for Growth plan' },
+        { initials:'SM', name:'Sara M.', city:'Hawalli', action:'just booked a demo' },
+        { initials:'نو', name:'Nour O.', city:'Jabriya', action:'upgraded to Growth plan' },
+        { initials:'YB', name:'Yusuf B.', city:'Rumaithiya', action:'started a free trial' },
+        { initials:'لا', name:'Layla H.', city:'Mangaf', action:'just activated their bot' },
+        { initials:'KM', name:'Khalid M.', city:'Shuwaikh', action:'just joined Focobot' },
+        { initials:'رن', name:'Rana N.', city:'Fintas', action:'signed up for Starter plan' },
+      ];
+      let idx = 0;
+      const colors = ['#25D366','#128C7E','#0a4f3c','#1a7a5c'];
+      function showToast() {
+        const p = proofs[idx % proofs.length]; idx++;
+        const t = document.createElement('div');
+        t.className = 'toast';
+        t.innerHTML = `<div class="toast-avatar" style="background:${colors[idx%colors.length]}">${p.initials}</div><div class="toast-body"><strong>${p.name}</strong> from ${p.city}<br>${p.action} 🎉</div>`;
+        stack.appendChild(t);
+        setTimeout(() => {
+          t.classList.add('exit');
+          setTimeout(() => t.remove(), 320);
+        }, 4200);
+      }
+      setTimeout(showToast, 6000);
+      setInterval(showToast, 11000);
     })();
   </script>
 </body>
