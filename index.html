@@ -597,16 +597,60 @@
 
     /* ══ Back to top ══ */
     #back-top {
-      position: fixed; bottom: 28px; right: 28px; z-index: 90;
+      position: fixed; bottom: 90px; right: 28px; z-index: 90;
       width: 44px; height: 44px; border-radius: 50%;
-      background: var(--accent); color: #071f18; font-size: 1.1rem;
-      display: grid; place-items: center; cursor: pointer; border: none;
-      box-shadow: 0 4px 20px rgba(37,211,102,.4);
+      background: rgba(7,31,24,.85); color: var(--accent); font-size: 1.1rem;
+      display: grid; place-items: center; cursor: pointer; border: 1.5px solid rgba(37,211,102,.3);
+      box-shadow: 0 4px 20px rgba(0,0,0,.3);
       opacity: 0; transform: translateY(16px); transition: opacity .3s, transform .3s;
-      font-weight: 700;
+      font-weight: 700; backdrop-filter: blur(12px);
     }
     #back-top.show { opacity: 1; transform: translateY(0); }
-    #back-top:hover { background: #1fca5a; transform: translateY(-3px); }
+    #back-top:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+    /* ══ Floating WhatsApp CTA ══ */
+    #wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 95;
+      display: flex; align-items: center; gap: 10px;
+      background: var(--accent); color: #071f18;
+      border-radius: 999px; padding: 13px 22px 13px 18px;
+      font-weight: 700; font-size: .9rem; font-family: 'DM Sans', sans-serif;
+      box-shadow: 0 6px 32px rgba(37,211,102,.55), 0 2px 8px rgba(0,0,0,.2);
+      cursor: pointer; border: none; text-decoration: none;
+      transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+      animation: fadeUp .6s ease 1.2s both;
+    }
+    #wa-float:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 10px 44px rgba(37,211,102,.75); }
+    #wa-float .wa-icon { font-size: 1.3rem; line-height: 1; }
+    #wa-float .wa-label { display: flex; flex-direction: column; gap: 1px; }
+    #wa-float .wa-label span:first-child { font-size: .82rem; font-weight: 800; letter-spacing: .01em; }
+    #wa-float .wa-label span:last-child { font-size: .68rem; font-weight: 500; opacity: .75; }
+    @media (max-width: 480px) {
+      #wa-float .wa-label span:last-child { display: none; }
+      #wa-float { padding: 14px 18px; }
+    }
+
+    /* ══ Social proof toast ══ */
+    #sp-toast {
+      position: fixed; bottom: 28px; left: 28px; z-index: 95;
+      background: rgba(7,31,24,.95); border: 1px solid rgba(37,211,102,.25);
+      border-radius: 16px; padding: 14px 18px;
+      display: flex; align-items: center; gap: 12px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 8px 32px rgba(0,0,0,.35);
+      max-width: 290px; opacity: 0; transform: translateY(20px) scale(.96);
+      transition: opacity .4s var(--ease), transform .4s var(--ease);
+      pointer-events: none;
+    }
+    #sp-toast.show { opacity: 1; transform: translateY(0) scale(1); }
+    .sp-avatar {
+      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid; place-items: center; font-size: .9rem; font-weight: 700; color: #fff;
+    }
+    .sp-text strong { display: block; font-size: .84rem; color: var(--text); font-weight: 600; }
+    .sp-text span { font-size: .75rem; color: var(--muted); }
+    @keyframes toast-in { from { opacity:0; transform: translateY(20px) scale(.95); } to { opacity:1; transform: translateY(0) scale(1); } }
 
     /* ══ Responsive ══ */
     @media (max-width: 1024px) {
@@ -646,6 +690,24 @@
 
   <!-- Back to top -->
   <button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+  <!-- Floating WhatsApp CTA -->
+  <a id="wa-float" href="https://wa.me/96512345678?text=Hi%2C%20I%27d%20like%20to%20start%20my%20free%20trial%20with%20Focobot" target="_blank" rel="noopener" aria-label="Start free trial on WhatsApp">
+    <span class="wa-icon">💬</span>
+    <span class="wa-label">
+      <span>Start Free Trial</span>
+      <span>Reply in &lt; 2 minutes</span>
+    </span>
+  </a>
+
+  <!-- Social proof toast -->
+  <div id="sp-toast" role="status" aria-live="polite" aria-atomic="true">
+    <div class="sp-avatar" id="sp-av">فا</div>
+    <div class="sp-text">
+      <strong id="sp-name">Fatima — Salmiya</strong>
+      <span id="sp-msg">just started a free trial 🎉</span>
+    </div>
+  </div>
 
   <!-- Mobile nav overlay -->
   <div class="mobile-nav" id="mobileNav" role="dialog" aria-label="Navigation menu">
@@ -1097,7 +1159,7 @@
         <div>
           <div class="urgency">
             <div class="urgency-dot"></div>
-            <span>Only <strong style="color:var(--accent);">12 spots</strong> left in this month's Kuwait onboarding batch</span>
+            <span>Only <strong style="color:var(--accent);">7 spots</strong> left in this month's Kuwait onboarding batch</span>
           </div>
         </div>
         <div class="loss-bar">
@@ -1334,6 +1396,32 @@
         showFinal();
         setTimeout(cycle, 7200);
       }, 2800);
+    })();
+
+    // ── Social proof toast ──
+    (function spToast(){
+      const proofs = [
+        { av: 'فا', name: 'Fatima — Salmiya', msg: 'just started a free trial 🎉' },
+        { av: 'AK', name: 'Ahmad — Kuwait City', msg: 'connected their WhatsApp bot ✅' },
+        { av: 'مع', name: 'Mohammad — Hawalli', msg: 'automated 500 msgs this week 🚀' },
+        { av: 'نو', name: 'Noura — Rumaithiya', msg: 'upgraded to Growth plan 💚' },
+        { av: 'خا', name: 'Khalid — Jabriya', msg: 'got 12 bookings overnight 📆' },
+        { av: 'رم', name: 'Reem — Salmiya', msg: 'just started a free trial 🎉' },
+        { av: 'YA', name: 'Yusuf — Mangaf', msg: 'is live in 2 languages 🌍' },
+      ];
+      const toast = document.getElementById('sp-toast');
+      const avEl = document.getElementById('sp-av');
+      const nameEl = document.getElementById('sp-name');
+      const msgEl = document.getElementById('sp-msg');
+      let idx = 0;
+      function showToast() {
+        const p = proofs[idx % proofs.length]; idx++;
+        avEl.textContent = p.av; nameEl.textContent = p.name; msgEl.textContent = p.msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 4200);
+        setTimeout(showToast, 9000 + Math.random() * 6000);
+      }
+      setTimeout(showToast, 5000);
     })();
   </script>
 </body>
