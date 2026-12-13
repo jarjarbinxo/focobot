@@ -6,35 +6,41 @@
   <title>Page Not Found | Focobot</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg: #071f18; --accent: #25D366; --text: #e8f5f0; --muted: #7ab39a;
-    }
+    :root { --bg: #071f18; --accent: #25D366; --accent2: #128C7E; --text: #e8f5f0; --muted: #7ab39a; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    @keyframes pulse-glow { 0%,100%{box-shadow:0 0 32px rgba(37,211,102,.3)} 50%{box-shadow:0 0 64px rgba(37,211,102,.6)} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
     body {
       background: var(--bg); color: var(--text);
       font-family: 'DM Sans', sans-serif;
       min-height: 100vh; display: grid; place-items: center;
       text-align: center; padding: 24px; overflow: hidden;
     }
-    .wrap { position: relative; z-index: 1; }
     .glow {
       position: fixed; border-radius: 50%; pointer-events: none;
       background: radial-gradient(circle, rgba(37,211,102,.12), transparent 65%);
     }
     .glow-1 { width: 600px; height: 600px; top: -150px; left: -150px; }
     .glow-2 { width: 400px; height: 400px; bottom: -100px; right: -100px; }
+    .wrap { position: relative; z-index: 1; animation: fadeUp .6s ease both; }
+    .icon-wrap {
+      width: 100px; height: 100px; border-radius: 28px;
+      background: rgba(37,211,102,.1); border: 2px solid rgba(37,211,102,.2);
+      display: grid; place-items: center; margin: 0 auto 24px;
+      font-size: 2.8rem; animation: float 4s ease-in-out infinite, pulse-glow 3s ease-in-out infinite;
+    }
     .num {
-      font-family: 'Syne', sans-serif; font-size: clamp(6rem, 20vw, 12rem);
+      font-family: 'Syne', sans-serif; font-size: clamp(5rem, 18vw, 10rem);
       font-weight: 800; color: transparent;
-      background: linear-gradient(135deg, var(--accent), #128C7E);
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
       -webkit-background-clip: text; background-clip: text;
       line-height: 1; margin-bottom: 8px;
     }
-    .icon { font-size: 3rem; margin-bottom: 16px; }
-    h1 { font-family: 'Syne', sans-serif; font-size: clamp(1.5rem, 4vw, 2.4rem); font-weight: 700; margin-bottom: 16px; }
-    p { color: var(--muted); font-size: 1.05rem; max-width: 400px; margin: 0 auto 36px; line-height: 1.6; }
+    h1 { font-family: 'Syne', sans-serif; font-size: clamp(1.4rem, 4vw, 2.2rem); font-weight: 700; margin-bottom: 14px; }
+    p { color: var(--muted); font-size: 1.05rem; max-width: 400px; margin: 0 auto 36px; line-height: 1.65; }
     .btn {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 14px 32px; border-radius: 999px; font-size: 1rem; font-weight: 600;
@@ -42,23 +48,25 @@
       box-shadow: 0 0 32px rgba(37,211,102,.4); transition: .3s ease;
       font-family: 'DM Sans', sans-serif;
     }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 0 48px rgba(37,211,102,.6); }
-    .sub-link { margin-top: 20px; }
-    .sub-link a { color: var(--muted); font-size: .88rem; text-decoration: underline; text-decoration-color: rgba(122,179,154,.4); }
-    .sub-link a:hover { color: var(--accent); }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 0 48px rgba(37,211,102,.6); background: #1fca5a; }
+    .sub-links { margin-top: 24px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+    .sub-links a { color: var(--muted); font-size: .88rem; text-decoration: underline; text-decoration-color: rgba(122,179,154,.4); transition: color .2s; }
+    .sub-links a:hover { color: var(--accent); }
   </style>
 </head>
 <body>
   <div class="glow glow-1"></div>
   <div class="glow glow-2"></div>
   <div class="wrap">
+    <div class="icon-wrap">💬</div>
     <div class="num">404</div>
-    <div class="icon">💬</div>
     <h1>This page went offline</h1>
     <p>Looks like this URL doesn't exist. But unlike an unanswered WhatsApp message, we won't leave you hanging.</p>
     <a href="/" class="btn">← Back to Focobot</a>
-    <div class="sub-link">
-      <a href="/#faq">Browse FAQ</a> &nbsp;·&nbsp; <a href="mailto:hello@focobot.com">Contact support</a>
+    <div class="sub-links">
+      <a href="/#faq">Browse FAQ</a>
+      <a href="/#pricing">View Pricing</a>
+      <a href="mailto:hello@focobot.com">Contact support</a>
     </div>
   </div>
 </body>
